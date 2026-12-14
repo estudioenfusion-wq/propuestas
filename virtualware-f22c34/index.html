@@ -222,6 +222,9 @@ p.fiscal{font-size:14px;color:var(--muted);margin:28px 0 0}
 .loud .giant{font-size:clamp(34px,4vw,48px);white-space:nowrap}
 .whisper{font-size:11px;line-height:1.5;color:#a8a4bd;margin-top:22px;max-width:none}
 @media(max-width:700px){.duo{grid-template-columns:minmax(0,1fr)}.duo-arrow{transform:rotate(90deg);justify-self:center}}
+.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer}
+.btn:focus-visible{outline:2px solid var(--verdeink);outline-offset:2px}
+@media print{nav,.no-print{display:none!important}.band{break-inside:avoid;padding:20px 24px}.band{background-print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -235,6 +238,7 @@ p.fiscal{font-size:14px;color:var(--muted);margin:28px 0 0}
 <p class="conf">Documento confidencial elaborado por Enfusión</p>
 <h1>VIROO en Google Ads, con una landing pensada para convertir</h1>
 <p class="lead">Empezamos por lo que antes trae contactos: Google Ads y una landing nueva para VIROO. Un mes para ponerlo todo en marcha y seis meses de campañas activas, con una revisión a mitad de camino para decidir con datos.</p>
+<p class="no-print" style="margin-top:20px"><button class="btn" type="button" onclick="window.print()">Descargar como PDF</button></p>
 </div>
 </div>
 </section>
