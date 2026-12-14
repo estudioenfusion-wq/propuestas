@@ -357,7 +357,7 @@ p.fiscal{font-size:14px;color:var(--muted);margin:28px 0 0}
 
 <details class="mod"><summary><span>LinkedIn: campaña de Outreach<small>Opcional · prueba de 5 meses</small></span></summary><div class="in"><ul>
 <li><b>Mes 1, setup:</b> alta y vinculación de Sales Navigator y Dripify Pro con vuestros datos, definición de un buyer persona, listas segmentadas por sectores o países, y secuencia de mensajes que aprobáis antes de montarla.</li>
-<li><b>Meses 2 a 5, campaña:</b> 1.600 contactos con el perfil del buyer persona, a 400 invitaciones al mes (100 por semana, 20 al día), solo en días y horario laborales.</li>
+<li><b>Meses 2 a 6, campaña:</b> 2.000 contactos con el perfil del buyer persona, a 400 invitaciones al mes (100 por semana, 20 al día), solo en días y horario laborales.</li>
 <li><b>Cada mes:</b> gestión de contactos y listas para que no se vacíen, la campaña no se pare y nadie que responda se quede sin respuesta. Las respuestas las dais vosotros y os avisamos cuando haya mensajes pendientes.</li>
 <li>Si activamos la campaña antes de terminar el setup, los días de campaña del mes 1 no se cobran.</li>
 <li>Si la prueba va bien, podemos darle continuidad si lo queréis.</li>
@@ -393,7 +393,7 @@ p.fiscal{font-size:14px;color:var(--muted);margin:28px 0 0}
 <section class="band divider" id="valoracion"><div class="wrap"><h2>Valoración económica</h2></div></section>
 <section class="band" id="inversion"><div class="wrap">
 <h2>Base clara, implementación a vuestro ritmo</h2>
-<p>Importes sin IVA. Duración propuesta de 6 meses.</p>
+<p>Importes sin IVA. Duración propuesta de 6 meses; al final tenéis también la opción a 12 meses.</p>
 <div class="scroll"><table class="eco moneytable"><thead><tr><th>Concepto</th><th>Coste unidad/mes</th><th>Tipo</th><th>Total</th></tr></thead><tbody>
 <tr><td>Consultoría y planificación estratégica</td><td class="num">3.320€</td><td>One Shot</td><td class="num">3.320€</td></tr>
 <tr><td>Revisión, actualización de la auditoría y confirmación de la estrategia</td><td class="num">1.038€</td><td>Cuatrimestral</td><td class="num">1.038€</td></tr>
@@ -406,8 +406,8 @@ p.fiscal{font-size:14px;color:var(--muted);margin:28px 0 0}
 <tr class="sum"><td>Subtotal contenidos</td><td></td><td></td><td class="num">4.458€</td></tr>
 <tr class="grp"><td colspan="4">Opcional · LinkedIn: campaña de Outreach</td></tr>
 <tr><td>Setup: alta en Sales Navigator y Dripify Pro, buyer persona, listas segmentadas por sectores o países, secuencia de mensajes y montaje</td><td class="num">1.440€</td><td>One Shot</td><td class="num">1.440€</td></tr>
-<tr><td>Gestión mensual de contactos y listas durante la campaña (meses 2 a 5)</td><td class="num">272€</td><td>Mensual</td><td class="num">1.088€</td></tr>
-<tr class="sum"><td>Subtotal Outreach</td><td></td><td></td><td class="num">2.528€</td></tr>
+<tr><td>Gestión mensual de contactos y listas durante la campaña (meses 2 a 6)</td><td class="num">272€</td><td>Mensual</td><td class="num">1.360€</td></tr>
+<tr class="sum"><td>Subtotal Outreach</td><td></td><td></td><td class="num">2.800€</td></tr>
 </tbody></table></div>
 <h3 style="margin-top:30px">Planificador: elige tu bolsa de implementación</h3>
 <p>Opcional. La bolsa no lleva cuota mensual: se consume cuando decidimos juntos qué implementar. Cuantas más horas contratas, más barata es la hora.</p>
@@ -416,10 +416,15 @@ p.fiscal{font-size:14px;color:var(--muted);margin:28px 0 0}
 <button type="button" data-b="50" aria-pressed="false"><b>Bolsa de 50 horas</b><span>64€ por hora · 3.200€</span></button>
 <button type="button" data-b="100" aria-pressed="false"><b>Bolsa de 100 horas</b><span>60€ por hora · 6.000€</span></button>
 </div>
-<h3 style="margin-top:22px">LinkedIn (opcional)</h3>
+<h4 style="margin:18px 0 8px">LinkedIn (opcional)</h4>
 <div class="dec" id="li-seg">
-<button type="button" data-li="c" aria-pressed="false"><b>Gestión de contenidos</b><span>4.458€ · 6 meses</span></button>
-<button type="button" data-li="o" aria-pressed="false"><b>Campaña de Outreach</b><span>2.528€ · prueba de 5 meses</span></button>
+<button type="button" data-li="c" aria-pressed="false"><b>Gestión de contenidos</b><span id="li-c-sub">4.458€ · 6 meses</span></button>
+<button type="button" data-li="o" aria-pressed="false"><b>Campaña de Outreach</b><span>2.800€ · prueba de 5 meses de campaña</span></button>
+</div>
+<h4 style="margin:18px 0 8px">Duración</h4>
+<div class="dec" id="dur-seg">
+<button type="button" data-d="6" aria-pressed="true"><b>6 meses</b><span>Propuesta base</span></button>
+<button type="button" data-d="12" aria-pressed="false"><b>12 meses</b><span>Base y contenidos a 12 meses</span></button>
 </div>
 <div class="calc"><div class="totals">
 <div><small>Total base</small><b id="r-base">5.990€</b></div>
@@ -429,6 +434,19 @@ p.fiscal{font-size:14px;color:var(--muted);margin:28px 0 0}
 <div class="bars" id="r-bars" style="margin-top:16px" aria-label="Distribución de la inversión"></div>
 <div class="legend" id="r-legend"></div>
 </div>
+<h3 style="margin-top:30px">Opción a 12 meses</h3>
+<p>Si preferís planificar el año completo, estos son los importes de las partidas que cambian. La consultoría y planificación inicial se paga una sola vez y la campaña de Outreach se mantiene como prueba. Su continuidad se valoraría al terminar.</p>
+<div class="scroll"><table class="eco moneytable"><thead><tr><th>Concepto</th><th>Coste unidad/mes</th><th>Tipo</th><th>Total</th></tr></thead><tbody>
+<tr><td>Consultoría y planificación estratégica</td><td class="num">3.320€</td><td>One Shot</td><td class="num">3.320€</td></tr>
+<tr><td>Revisión, actualización de la auditoría y confirmación de la estrategia (meses 4, 8 y 12)</td><td class="num">1.038€</td><td>Cuatrimestral</td><td class="num">3.114€</td></tr>
+<tr><td>Account Management y reporting estratégico (12 meses)</td><td class="num">272€</td><td>Mensual</td><td class="num">3.264€</td></tr>
+<tr class="total"><td>Total base a 12 meses</td><td></td><td></td><td class="num">9.698€</td></tr>
+<tr class="grp"><td colspan="4">Opcional · LinkedIn: gestión de contenidos a 12 meses</td></tr>
+<tr><td>Estrategia de contenidos: buyer personas, pilares de contenido y estilo de voz</td><td class="num">990€</td><td>One Shot</td><td class="num">990€</td></tr>
+<tr><td>Planificación del calendario editorial (cada 3 meses, 4 trimestres)</td><td class="num">204€</td><td>Trimestral</td><td class="num">816€</td></tr>
+<tr><td>Publicación y gestión de 6 contenidos al mes (meses 2 a 12)</td><td class="num">612€</td><td>Mensual</td><td class="num">6.732€</td></tr>
+<tr class="sum"><td>Subtotal contenidos a 12 meses</td><td></td><td></td><td class="num">8.538€</td></tr>
+</tbody></table></div>
 <h3 style="margin-top:30px">Qué no incluye</h3>
 <div class="extra">
 <div><b>PPC (Google Ads)</b><p>Si se incorpora, lo gestiona íntegramente Enfusión. La inversión publicitaria la paga Symaga directamente a Google.</p></div>
@@ -507,25 +525,26 @@ p.fiscal{font-size:14px;color:var(--muted);margin:28px 0 0}
 const colors={core:"#5722A8",opt:"#56CEA4"};
 const fmt=n=>{n=Math.round(n*100)/100;let [i,d]=String(n.toFixed(2)).split('.');i=i.replace(/\B(?=(\d{3})+(?!\d))/g,'.');return i+(d==='00'?'':','+d)+'€'};
 // planner
-const base=[["Consultoría y planificación",3320,"#5722A8","#fff"],["Revisión cuatrimestral",1038,"#9571D0","#fff"],["Account Management",1632,"#A2DCC7","#173C30"]];
-const bolsas={0:0,50:3200,100:6000};let bolsa=0,liC=false,liO=false;
-function renderPlan(){const bt=base.reduce((a,x)=>a+x[1],0);
-const extra=[];if(bolsa)extra.push(["Bolsa de "+bolsa+" h",bolsas[bolsa],"#56CEA4","#173C30"]);if(liC)extra.push(["LinkedIn: contenidos",4458,"#D9BE78","#173C30"]);if(liO)extra.push(["LinkedIn: Outreach",2528,"#F2A65A","#173C30"]);
+const baseFor=d=>[["Consultoría y planificación",3320,"#5722A8","#fff"],["Revisión cuatrimestral"+(d===12?" (×3)":""),d===12?3114:1038,"#9571D0","#fff"],["Account Management",d===12?3264:1632,"#A2DCC7","#173C30"]];
+const bolsas={0:0,50:3200,100:6000};let bolsa=0,liC=false,liO=false,dur=6;
+function renderPlan(){const base=baseFor(dur),cAmt=dur===12?8538:4458;const bt=base.reduce((a,x)=>a+x[1],0);
+const extra=[];if(bolsa)extra.push(["Bolsa de "+bolsa+" h",bolsas[bolsa],"#56CEA4","#173C30"]);if(liC)extra.push(["LinkedIn: contenidos",cAmt,"#D9BE78","#173C30"]);if(liO)extra.push(["LinkedIn: Outreach",2800,"#F2A65A","#173C30"]);
 const ex=extra.reduce((a,x)=>a+x[1],0),tot=bt+ex;
 document.getElementById('r-base').textContent=fmt(bt);document.getElementById('r-opt').textContent=fmt(ex);document.getElementById('r-opt-box').hidden=!ex;document.getElementById('r-total').textContent=fmt(tot);
 const parts=base.concat(extra);
 document.getElementById('r-bars').innerHTML=parts.map(p=>'<span title="'+p[0]+': '+fmt(p[1])+'" style="width:'+(p[1]/tot*100)+'%;background:'+p[2]+';color:'+p[3]+'">'+Math.round(p[1]/tot*100)+'%</span>').join('');
 document.getElementById('r-legend').innerHTML=parts.map(p=>'<span><i style="background:'+p[2]+'"></i>'+p[0]+' · '+fmt(p[1])+'</span>').join('');
-document.querySelectorAll('#bolsa-seg button').forEach(x=>x.setAttribute('aria-pressed',String(Number(x.dataset.b)===bolsa)));
+document.querySelectorAll('#bolsa-seg button').forEach(x=>x.setAttribute('aria-pressed',String(Number(x.dataset.b)===bolsa)));document.querySelectorAll('#dur-seg button').forEach(x=>x.setAttribute('aria-pressed',String(Number(x.dataset.d)===dur)));document.getElementById('li-c-sub').textContent=fmt(cAmt)+' · '+dur+' meses';
 document.querySelector('#li-seg [data-li=c]').setAttribute('aria-pressed',String(liC));document.querySelector('#li-seg [data-li=o]').setAttribute('aria-pressed',String(liO));
-var sel=[bolsa?'bolsa de '+bolsa+' horas':'',liC?'LinkedIn: gestión de contenidos':'',liO?'LinkedIn: campaña de Outreach':''].filter(Boolean).join(', ')||'solo la base';
+var sel=[dur+' meses',bolsa?'bolsa de '+bolsa+' horas':'',liC?'LinkedIn: gestión de contenidos':'',liO?'LinkedIn: campaña de Outreach':''].filter(Boolean).join(', ')||'solo la base';
 var body='Hola Nico,%0D%0A%0D%0AAprobamos la propuesta P26-053.%0D%0AOpciones elegidas: '+encodeURIComponent(sel)+'.%0D%0ATotal sin IVA: '+encodeURIComponent(fmt(tot))+'.%0D%0A';
 document.getElementById('approve').href='mailto:nicolas@enfusion.es?subject='+encodeURIComponent('Aprobación propuesta P26-053 Symaga')+'&body='+body;
 renderCal()}
+document.querySelectorAll('#dur-seg button').forEach(x=>x.onclick=()=>{dur=Number(x.dataset.d);renderPlan()});
 document.querySelectorAll('#bolsa-seg button').forEach(x=>x.onclick=()=>{bolsa=Number(x.dataset.b);renderPlan()});
 document.querySelector('#li-seg [data-li=c]').onclick=()=>{liC=!liC;renderPlan()};document.querySelector('#li-seg [data-li=o]').onclick=()=>{liO=!liO;renderPlan()};
 // calendar: [label, months, kind] kind: 0 base, b bolsa, c contenidos, o outreach
-const rows=[["Consultoría y planificación estratégica",[1],0],["Contacto visible en la web (arreglo de arranque)",[1],0],["Formación en Sales Navigator",[2],0],["Reunión mensual y reporting",[2,3,4,5,6],0],["Revisión cuatrimestral y confirmación de la estrategia",[4],0],["Decisión de continuidad",[6],0],["Web: velocidad, idiomas y seguridad",[2,3,4],"b"],["SEO, AEO y GEO: estructura y contenido",[3,4,5,6],"b"],["LinkedIn contenidos: estrategia y calendario",[1,4],"c"],["LinkedIn contenidos: 6 publicaciones al mes",[2,3,4,5,6],"c"],["Outreach: setup",[1],"o"],["Outreach: campaña de 400 invitaciones al mes",[2,3,4,5],"o"]];
+const rows=[["Consultoría y planificación estratégica",[1],0],["Contacto visible en la web (arreglo de arranque)",[1],0],["Formación en Sales Navigator",[2],0],["Reunión mensual y reporting",[2,3,4,5,6],0],["Revisión cuatrimestral y confirmación de la estrategia",[4],0],["Decisión de continuidad",[6],0],["Web: velocidad, idiomas y seguridad",[2,3,4],"b"],["SEO, AEO y GEO: estructura y contenido",[3,4,5,6],"b"],["LinkedIn contenidos: estrategia y calendario",[1,4],"c"],["LinkedIn contenidos: 6 publicaciones al mes",[2,3,4,5,6],"c"],["Outreach: setup",[1],"o"],["Outreach: campaña de 400 invitaciones al mes",[2,3,4,5,6],"o"]];
 const kc={0:"#5722A8",b:"#56CEA4",c:"#D9BE78",o:"#F2A65A"};
 let showOpt=0;
 function visible(r){return r[2]===0||showOpt&&(r[2]==='b'&&bolsa>0||r[2]==='c'&&liC||r[2]==='o'&&liO)}
