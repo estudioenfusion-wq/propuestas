@@ -225,6 +225,29 @@ p.fiscal{font-size:14px;color:var(--muted);margin:28px 0 0}
 .btn{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer}
 .btn:focus-visible{outline:2px solid var(--verdeink);outline-offset:2px}
 @media print{nav,.no-print{display:none!important}.band{break-inside:avoid;padding:20px 24px}.band{background-print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+.moneytable th:not(:first-child),.moneytable td:not(:first-child){text-align:right}
+.moneytable th:first-child{min-width:190px}
+.bars{display:flex;height:30px;border-radius:8px;overflow:hidden;background:var(--track)}
+.bars span{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;font-size:13px;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:12px 18px;font-size:14px;margin-top:18px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.calc{background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:18px 20px}
+.calc .totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px}
+.calc .totals div{padding:12px;background:var(--verdesoft);border-radius:9px}
+.calc .totals b{font-size:clamp(20px,3vw,30px);display:block}
+.calc .totals small{display:block;color:var(--muted)}
+.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px;margin:10px 0 16px}
+.dec button{font:inherit;text-align:left;min-height:44px;padding:12px 14px;border-radius:12px;border:2px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer}
+.dec button b{display:block;font-size:17px}.dec button span{font-size:14px;color:var(--muted)}
+.dec button[aria-pressed=true]{border-color:var(--verde);background:var(--verdesoft)}
+.dec button:focus-visible{outline:2px solid var(--verdeink);outline-offset:2px}
+.blogs{display:grid;gap:8px;margin:10px 0 16px}
+.brow{display:flex;justify-content:space-between;align-items:center;gap:12px;border:2px solid var(--rule);border-radius:12px;padding:8px 14px;background:#fff}
+.stp{display:flex;align-items:center;gap:10px}.stp b{min-width:1.6em;text-align:center;font-size:18px}
+.stp .btn{min-width:44px;padding:8px 0;font-size:20px;line-height:1}
+@media(max-width:860px){.moneytable{min-width:570px}}
+@media(max-width:560px){.brow{flex-direction:column;align-items:flex-start}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -345,9 +368,17 @@ p.fiscal{font-size:14px;color:var(--muted);margin:28px 0 0}
 <div><b>Informe y reunión mensual</b><p>Un informe claro y una reunión con una única interlocutora de Enfusión: qué hemos hecho, qué ha pasado y qué haremos.</p></div>
 </div>
 
+<div class="phase"><h3>4 · Servicios opcionales</h3><span class="tag">a vuestra medida · en la valoración económica</span></div>
+<div class="steps">
+<div class="step"><span class="n">4.1</span><div><b>Planificación de la web nueva unificada</b><p>La estructura de apartados y subapartados y la arquitectura de contenidos de las páginas principales (Home, Quiénes somos, Servicios, Ficha de servicio, Soluciones y Ficha de solución), con wireframes por bloques de contenido. Sin diseño gráfico: es el plano de la web, no su aspecto. Se puede presentar en persona en Bilbao.</p></div><p class="keep">Entrega: mapa de la web y contenidos de cada página principal.</p></div>
+<div class="step"><span class="n">4.2</span><div><b>LinkedIn orgánico</b><p>Estrategia de contenidos, calendario editorial cada tres meses y 6 publicaciones al mes. Vosotros aprobáis cada contenido antes de que salga, y el calendario se adapta a vuestro ritmo de eventos y noticias.</p></div><p class="keep">Entrega: pilares, calendario y publicaciones aprobadas por vosotros.</p></div>
+<div class="step"><span class="n">4.3</span><div><b>LinkedIn Outreach</b><p>Una campaña de prueba: un mes de preparación y cinco de campaña, con 400 invitaciones al mes a listas segmentadas por sectores o países. Usamos las licencias de Sales Navigator que ya tenéis y las respuestas las gestionáis vosotros: nosotros os avisamos.</p></div><p class="keep">Entrega: campaña en marcha y listado de respuestas.</p></div>
+<div class="step"><span class="n">4.4</span><div><b>Blogposts para Google y para la IA</b><p>Contenidos que responden a lo que buscan vuestros compradores, escritos por nuestra redactora o redactados con IA y revisados por ella, a un precio menor.</p></div><p class="keep">Se contratan por artículo, los que queráis.</p></div>
+</div>
+
 <div class="anchor">
 <h3>Qué va con qué</h3>
-<p>La estrategia, la campaña y la landing se preparan en el mes 1, y las campañas se activan al empezar el mes 2. Si los resultados acompañan, más adelante podemos sumar otros canales, como el LinkedIn Outreach o el cold emailing con Apollo, y planificar la web nueva. Os dejamos esa planificación como servicio opcional.</p>
+<p>La estrategia, la campaña y la landing se preparan en el mes 1, y las campañas se activan al empezar el mes 2. Si queréis ir más allá, podéis añadir ya la planificación de la web nueva, LinkedIn orgánico, LinkedIn Outreach o blogposts como servicios opcionales, y ampliar la propuesta a 12 meses. En la valoración económica podéis montar vuestro propio presupuesto.</p>
 </div>
 </div>
 </section>
@@ -437,7 +468,7 @@ p.fiscal{font-size:14px;color:var(--muted);margin:28px 0 0}
 <div class="trow"><span class="tlab">Google Ads: optimización</span><div class="track"><span class="tbar bg" style="left:57.143%;width:42.857%"></span></div><span class="tdate">meses 5–7</span></div>
 <div class="trow"><span class="tlab">Informe y reunión mensual</span><div class="track"><span class="tbar bl" style="left:25.286%;width:3%"></span><span class="tbar bl" style="left:39.571%;width:3%"></span><span class="tbar bl" style="left:53.857%;width:3%"></span><span class="tbar bl" style="left:68.143%;width:3%"></span><span class="tbar bl" style="left:82.429%;width:3%"></span><span class="tbar bl" style="left:97%;width:3%"></span></div><span class="tdate">meses 2–7</span></div>
 </div>
-<p class="note">La planificación de la web nueva y los blogposts son opcionales: se suman al calendario cuando decidáis activarlos.</p>
+<p class="note">Los servicios opcionales (planificación de la web nueva, LinkedIn y blogposts) se suman al calendario cuando decidáis activarlos. La propuesta se puede ampliar a 12 meses.</p>
 </div>
 </section>
 
@@ -450,6 +481,7 @@ p.fiscal{font-size:14px;color:var(--muted);margin:28px 0 0}
 <section class="band" id="inversion">
 <div class="wrap">
 <h2>Siete meses para probar Google Ads, con una revisión a mitad de camino</h2>
+<p>Importes sin IVA. La propuesta base dura 7 meses; más abajo podéis añadir lo que queráis y ampliarla a 12 meses.</p>
 <div class="offers">
 <div class="offer">
 <h3>Vuestra inversión en anuncios</h3>
@@ -474,9 +506,9 @@ p.fiscal{font-size:14px;color:var(--muted);margin:28px 0 0}
 
 <div class="quote">Optimizar el presupuesto también es ahorrar: tenéis 6 licencias de Sales Navigator y, para empezar, quizá baste con una. Serían unos 495€ menos al mes, más de la mitad de la inversión recomendada en Google Ads.<small>5 licencias × unos 99€ al mes: unos 5.940€ en 12 meses. Lo comprobamos juntos según el uso real de cada licencia.</small></div>
 
-<h3 style="margin-top:30px">Detalle</h3>
+<h3 style="margin-top:30px">Detalle de la propuesta base</h3>
 <div class="scroll">
-<table class="eco stack">
+<table class="eco stack moneytable">
 <thead><tr><th>Concepto</th><th class="num">Coste unidad/mes</th><th>Tipo</th><th class="num">Total</th></tr></thead>
 <tbody>
 <tr class="grp"><td>Estrategia y puesta en marcha · mes 1</td><td></td><td></td><td class="num">3.864€</td></tr>
@@ -487,39 +519,119 @@ p.fiscal{font-size:14px;color:var(--muted);margin:28px 0 0}
 <tr><td>Gestión mensual de la campaña con ajuste intensivo (meses 2 a 4)</td><td class="num">544€/mes</td><td>Mensual</td><td class="num">1.632€</td></tr>
 <tr><td>Gestión mensual de la campaña y optimización (meses 5 a 7)</td><td class="num">374€/mes</td><td>Mensual</td><td class="num">1.122€</td></tr>
 <tr><td>Account management: coordinación, informe y reunión mensual (meses 2 a 7)</td><td class="num">204€/mes</td><td>Mensual</td><td class="num">1.224€</td></tr>
-<tr class="total"><td>Total 7 meses</td><td></td><td></td><td class="num">7.842€</td></tr>
+<tr class="total"><td>Total base, 7 meses</td><td></td><td></td><td class="num">7.842€</td></tr>
 </tbody>
 </table>
 </div>
 <p class="note" style="max-width:none">Forma de pago: 2.682,00€ en el mes 1 y 6 cuotas iguales de 860,00€, del mes 2 al 7 (total: 7.842€).</p>
 
-<h3 style="margin-top:30px">Servicios adicionales opcionales</h3>
+<h3 style="margin-top:56px;padding-top:28px;border-top:2px dashed #C9C2DC">Servicios adicionales opcionales</h3>
+<p>No están incluidos en el total base de arriba. Se suman solo si los elegís, y más abajo podéis montar vuestro propio presupuesto.</p>
 <div class="scroll">
-<table class="eco stack">
-<thead><tr><th>Concepto</th><th class="num">Coste unidad</th><th>Tipo</th><th class="num">Total</th></tr></thead>
+<table class="eco stack moneytable">
+<thead><tr><th>Concepto</th><th class="num">Coste unidad/mes</th><th>Tipo</th><th class="num">Total</th></tr></thead>
 <tbody>
-<tr><td>Planificación de la web nueva unificada: estructura de apartados y subapartados, y arquitectura de contenidos de Home, Quiénes somos, Servicios, Ficha de servicio, Soluciones y Ficha de solución, con wireframes por bloques de contenido (sin diseño gráfico)</td><td class="num">1.800€</td><td>One Shot</td><td class="num">1.800€</td></tr>
+<tr class="grp"><td colspan="4">Planificación de la web nueva unificada</td></tr>
+<tr><td>Estructura de apartados y subapartados, y arquitectura de contenidos de Home, Quiénes somos, Servicios, Ficha de servicio, Soluciones y Ficha de solución, con wireframes por bloques de contenido (sin diseño gráfico)</td><td class="num">1.800€</td><td>One Shot</td><td class="num">1.800€</td></tr>
 <tr><td>Presentación presencial de la planificación en Bilbao: desplazamiento (tren de ida y vuelta y una noche de hotel)</td><td class="num">180€</td><td>One Shot</td><td class="num">180€</td></tr>
-<tr><td>Blogpost para posicionamiento en Google y en la IA, escrito por nuestra redactora</td><td class="num">272€</td><td>Por artículo</td><td class="num">272€/artículo</td></tr>
-<tr><td>Blogpost para posicionamiento en Google y en la IA, redactado con IA y revisado por nuestra redactora</td><td class="num">172€</td><td>Por artículo</td><td class="num">172€/artículo</td></tr>
+<tr class="grp"><td colspan="4">LinkedIn orgánico: gestión de contenidos</td></tr>
+<tr><td>Estrategia de contenidos: buyer personas, pilares de contenido y estilo de voz</td><td class="num">990€</td><td>One Shot</td><td class="num">990€</td></tr>
+<tr><td>Planificación del calendario editorial (cada 3 meses, 2 trimestres)</td><td class="num">204€</td><td>Trimestral</td><td class="num">408€</td></tr>
+<tr><td>Publicación y gestión de 6 contenidos al mes, repartidos entre las páginas de empresa y los perfiles que acordemos (meses 2 a 7)</td><td class="num">612€</td><td>Mensual</td><td class="num">3.672€</td></tr>
+<tr class="sum"><td>Subtotal LinkedIn orgánico</td><td></td><td></td><td class="num">5.070€</td></tr>
+<tr class="grp"><td colspan="4">LinkedIn Outreach: campaña de prueba</td></tr>
+<tr><td>Setup: Sales Navigator (con las licencias que ya tenéis), alta en Dripify Pro, buyer persona, listas segmentadas por sectores o países, secuencia de mensajes y montaje</td><td class="num">1.440€</td><td>One Shot</td><td class="num">1.440€</td></tr>
+<tr><td>Gestión mensual de contactos y listas durante la campaña de 400 invitaciones al mes (meses 2 a 6)</td><td class="num">272€</td><td>Mensual</td><td class="num">1.360€</td></tr>
+<tr class="sum"><td>Subtotal LinkedIn Outreach</td><td></td><td></td><td class="num">2.800€</td></tr>
+<tr class="grp"><td colspan="4">Blogposts para posicionamiento en Google y en la IA</td></tr>
+<tr><td>Blogpost escrito por nuestra redactora</td><td class="num">272€</td><td>Por artículo</td><td class="num">272€/artículo</td></tr>
+<tr><td>Blogpost redactado con IA y revisado por nuestra redactora</td><td class="num">172€</td><td>Por artículo</td><td class="num">172€/artículo</td></tr>
 </tbody>
 </table>
 </div>
-<p class="note">Si sumáis algún servicio opcional, el account management pasa de 204€ a 272€ al mes mientras esté activo.</p>
+<p class="note" style="max-width:none">Si elegís la planificación de la web o alguno de los servicios de LinkedIn, el account management pasa de 204€ a 272€ al mes, porque hay más trabajo que coordinar. Con la campaña de Outreach de prueba, su continuidad se valoraría al terminar.</p>
+
+<h3 style="margin-top:30px">Planificador: monta tu propio presupuesto</h3>
+<p>Elige la duración y los servicios que quieras. El total se actualiza al momento.</p>
+<h4 style="margin:18px 0 8px">Duración</h4>
+<div class="dec dur-seg">
+<button type="button" data-d="7" aria-pressed="true"><b>7 meses</b><span>Propuesta base: 1 de puesta en marcha y 6 de gestión</span></button>
+<button type="button" data-d="12" aria-pressed="false"><b>12 meses</b><span>2,5% de descuento si el total supera los 20.000€</span></button>
+</div>
+<h4 style="margin:18px 0 8px">Web nueva (opcional)</h4>
+<div class="dec web-seg">
+<button type="button" data-w="p" aria-pressed="false"><b>Planificación de la web nueva</b><span>1.800€ · estructura, contenidos y wireframes</span></button>
+<button type="button" data-w="b" aria-pressed="false"><b>Presentación en Bilbao</b><span>180€ · solo con la planificación</span></button>
+</div>
+<h4 style="margin:18px 0 8px">LinkedIn (opcional)</h4>
+<div class="dec li-seg">
+<button type="button" data-li="c" aria-pressed="false"><b>LinkedIn orgánico</b><span class="li-c-sub">5.070€ · 7 meses</span></button>
+<button type="button" data-li="o" aria-pressed="false"><b>LinkedIn Outreach</b><span>2.800€ · prueba de 5 meses de campaña</span></button>
+</div>
+<h4 style="margin:18px 0 8px">Blogposts (opcional)</h4>
+<div class="blogs">
+<div class="brow"><span>Escrito por nuestra redactora · 272€ por artículo</span><span class="stp"><button type="button" class="btn" data-bl="272" data-s="-1" aria-label="Quitar un blogpost escrito por la redactora">−</button><b class="bl272">0</b><button type="button" class="btn" data-bl="272" data-s="1" aria-label="Añadir un blogpost escrito por la redactora">+</button></span></div>
+<div class="brow"><span>Con IA y revisado por nuestra redactora · 172€ por artículo</span><span class="stp"><button type="button" class="btn" data-bl="172" data-s="-1" aria-label="Quitar un blogpost con IA">−</button><b class="bl172">0</b><button type="button" class="btn" data-bl="172" data-s="1" aria-label="Añadir un blogpost con IA">+</button></span></div>
+</div>
+<div class="calc" style="margin-top:18px"><div class="totals">
+<div><small>Total base</small><b class="r-base">7.842€</b></div>
+<div class="r-opt-box" hidden><small>Opciones elegidas</small><b class="r-opt">0€</b></div>
+<div class="r-disc-box" hidden><small>Descuento 2,5%</small><b class="r-disc">0€</b></div>
+<div><small>Total sin IVA</small><b class="r-total">7.842€</b></div>
+</div>
+<div class="bars r-bars" style="margin-top:16px" aria-label="Distribución de la inversión"></div>
+<div class="legend r-legend"></div>
+<p class="r-pay" style="margin:16px 0 0;font-weight:600"></p>
+<p class="r-note note" style="max-width:none;margin:6px 0 0"></p>
+</div>
+
+<h3 style="margin-top:30px">Opción a 12 meses</h3>
+<p>Si preferís planificar el año completo, estos son los importes que cambian. La estrategia, la landing y la puesta en marcha se pagan una sola vez, y la campaña de Outreach se mantiene como prueba de 5 meses.</p>
+<div class="scroll">
+<table class="eco stack moneytable">
+<thead><tr><th>Concepto</th><th class="num">Coste unidad/mes</th><th>Tipo</th><th class="num">Total</th></tr></thead>
+<tbody>
+<tr><td>Google Ads: estrategia, medición y creación de 1 campaña (mes 1)</td><td class="num">1.620€</td><td>One Shot</td><td class="num">1.620€</td></tr>
+<tr><td>Landing de conversión para VIROO (mes 1)</td><td class="num">2.040€</td><td>One Shot</td><td class="num">2.040€</td></tr>
+<tr><td>Gestión mensual de la campaña con ajuste intensivo (meses 2 a 4)</td><td class="num">544€/mes</td><td>Mensual</td><td class="num">1.632€</td></tr>
+<tr><td>Gestión mensual de la campaña y optimización (meses 5 a 12)</td><td class="num">374€/mes</td><td>Mensual</td><td class="num">2.992€</td></tr>
+<tr><td>Account management: coordinación, informe y reunión mensual (12 meses)</td><td class="num">204€/mes</td><td>Mensual</td><td class="num">2.448€</td></tr>
+<tr class="total"><td>Total base, 12 meses</td><td></td><td></td><td class="num">10.732€</td></tr>
+</tbody>
+</table>
+</div>
+<div class="scroll" style="margin-top:14px">
+<table class="eco stack moneytable">
+<thead><tr><th>Servicio opcional que cambia a 12 meses</th><th class="num">Coste unidad/mes</th><th>Tipo</th><th class="num">Total</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="4">LinkedIn orgánico: gestión de contenidos a 12 meses</td></tr>
+<tr><td>Estrategia de contenidos: buyer personas, pilares de contenido y estilo de voz</td><td class="num">990€</td><td>One Shot</td><td class="num">990€</td></tr>
+<tr><td>Planificación del calendario editorial (cada 3 meses, 4 trimestres)</td><td class="num">204€</td><td>Trimestral</td><td class="num">816€</td></tr>
+<tr><td>Publicación y gestión de 6 contenidos al mes (meses 2 a 12)</td><td class="num">612€</td><td>Mensual</td><td class="num">6.732€</td></tr>
+<tr class="sum"><td>Subtotal LinkedIn orgánico a 12 meses</td><td></td><td></td><td class="num">8.538€</td></tr>
+</tbody>
+</table>
+</div>
+<div class="quote" style="margin-top:18px">Si contratáis 12 meses y el total supera los 20.000€, os hacemos un 2,5% de descuento sobre el total.<small>Se descuenta en la factura del mes 12. El planificador de arriba lo calcula por vosotros.</small></div>
 
 <h3 style="margin-top:30px">Lo que pagáis directamente a cada proveedor</h3>
 <div class="extra">
 <div><b>800€/mes</b><p>Inversión en Google Ads recomendada, que os factura Google directamente, no Enfusión. Su oferta para nuevos anunciantes la concede Google y no podemos garantizarla.</p></div>
-<div><b>1 licencia, para empezar</b><p>Sales Navigator, de LinkedIn: unos 99€ al mes en lugar de unos 594€ por las seis de hoy. Un ahorro de unos 5.940€ en 12 meses.</p></div>
+<div><b>1 licencia, para empezar</b><p>Sales Navigator, de LinkedIn: unos 99€ al mes en lugar de unos 594€ por las seis de hoy. Un ahorro de unos 5.940€ en 12 meses. Si hacéis la campaña de Outreach, hace falta al menos una.</p></div>
+<div><b>Dripify Pro</b><p>Solo si elegís LinkedIn Outreach. Os lo factura el proveedor directamente.</p></div>
 <div><b>Si hace falta</b><p>Alojamiento y dominio de la landing, si no la publicamos en vuestro servidor.</p></div>
 </div>
 <ul class="cond">
 <li>Importes sin IVA (21%). Propuesta válida 30 días.</li>
-<li>Duración: 7 meses. El mes 1 es de estrategia y puesta en marcha y va desde la aprobación hasta final de ese mes; la gestión mensual empieza el día 1 del mes siguiente y dura 6 meses.</li>
-<li>La revisión del mes 4 sirve para decidir si mantenemos o cambiamos la estrategia. No es un punto de salida: el acuerdo es por los 7 meses.</li>
+<li>Duración: 7 meses, ampliable a 12. El mes 1 es de estrategia y puesta en marcha y va desde la aprobación hasta final de ese mes; la gestión mensual empieza el día 1 del mes siguiente.</li>
+<li>La revisión del mes 4 sirve para decidir si mantenemos o cambiamos la estrategia. No es un punto de salida: el acuerdo es por la duración elegida.</li>
+<li>Descuento del 2,5% solo con la opción a 12 meses y un total superior a 20.000€ (sin IVA ni inversión en anuncios). Se aplica en la factura del mes 12.</li>
 <li>La puesta en marcha incluye 1 campaña. Nuevas campañas, productos o mercados se presupuestan aparte.</li>
+<li>LinkedIn: los contenidos requieren vuestra aprobación antes de publicarse. La campaña de Outreach es una prueba y su continuidad se decide al terminar.</li>
 <li>La inversión publicitaria y las herramientas de terceros las factura directamente cada proveedor, nunca Enfusión.</li>
+<li>El alcance no garantiza volúmenes de visitas, contactos, ventas ni posiciones en buscadores o en IA. Mediremos y ajustaremos con vosotros.</li>
 </ul>
+<p class="no-print" style="margin-top:18px"><a class="btn" id="approve" href="#" style="display:inline-flex;align-items:center;text-decoration:none">Aprobar propuesta por email</a></p>
 </div>
 </section>
 
@@ -584,5 +696,61 @@ p.fiscal{font-size:14px;color:var(--muted);margin:28px 0 0}
 </div>
 </section>
 
+<script>
+const fmt=n=>{n=Math.round(n*100)/100;let [i,d]=n.toFixed(2).split('.');i=i.replace(/\B(?=(\d{3})+(?!\d))/g,'.');return i+(d==='00'?'':','+d)+'€'};
+const fmt2=n=>{let [i,d]=n.toFixed(2).split('.');return i.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+d+'€'};
+let dur=7,web=false,bil=false,liC=false,liO=false,b272=0,b172=0;
+const A=(c,f)=>document.querySelectorAll('.'+c).forEach(f);
+function renderPlan(){
+ const n=dur,r7=dur===7;
+ const base=[["Google Ads: puesta en marcha",1620,"#5722A8","#fff"],["Landing para VIROO",2040,"#7D4FC4","#fff"],["Gestión de campañas",r7?2754:4624,"#9571D0","#fff"],["Account management",204*n,"#A2DCC7","#173C30"]];
+ const bt=base.reduce((a,x)=>a+x[1],0);
+ const cAmt=r7?5070:8538;
+ const up=(web||liC||liO)?68*n:0;
+ const extra=[];
+ if(web)extra.push(["Planificación web",1800,"#56CEA4","#173C30"]);
+ if(web&&bil)extra.push(["Presentación en Bilbao",180,"#8ADBBD","#173C30"]);
+ if(liC)extra.push(["LinkedIn orgánico",cAmt,"#D9BE78","#173C30"]);
+ if(liO)extra.push(["LinkedIn Outreach",2800,"#F2A65A","#173C30"]);
+ if(b272)extra.push(["Blogposts redactora ×"+b272,272*b272,"#E9D9A6","#173C30"]);
+ if(b172)extra.push(["Blogposts con IA ×"+b172,172*b172,"#F3E8C2","#173C30"]);
+ if(up)extra.push(["Account management ampliado",up,"#C9E8DB","#173C30"]);
+ const ex=extra.reduce((a,x)=>a+x[1],0),tot=bt+ex;
+ const disc=(n===12&&tot>20000)?Math.round(tot*0.025):0;
+ A('r-base',e=>e.textContent=fmt(bt));A('r-opt',e=>e.textContent=fmt(ex));A('r-opt-box',e=>e.hidden=!ex);
+ A('r-disc',e=>e.textContent='−'+fmt(disc));A('r-disc-box',e=>e.hidden=!disc);
+ A('r-total',e=>e.textContent=fmt(tot-disc));
+ const parts=base.concat(extra);
+ A('r-bars',e=>e.innerHTML=parts.map(p=>'<span title="'+p[0]+': '+fmt(p[1])+'" style="width:'+(p[1]/tot*100)+'%;background:'+p[2]+';color:'+p[3]+'">'+(p[1]/tot>0.07?Math.round(p[1]/tot*100)+'%':'')+'</span>').join(''));
+ A('r-legend',e=>e.innerHTML=parts.map(p=>'<span><i style="background:'+p[2]+'"></i>'+p[0]+' · '+fmt(p[1])+'</span>').join(''));
+ const monthly=Math.round(tot*0.66/(n-1)/10)*10,m1=tot-monthly*(n-1);
+ let pay='Forma de pago: '+fmt2(m1)+' en el mes 1 y '+(n-1)+' cuotas iguales de '+fmt2(monthly)+', del mes 2 al '+n+'.';
+ if(disc)pay+=' En la factura del mes 12 se resta el descuento de '+fmt(disc)+': pagaríais '+fmt2(monthly-disc)+'.';
+ A('r-pay',e=>e.textContent=pay);
+ let note='';
+ if(n===12&&!disc)note='Con 12 meses, si el total supera los 20.000€ aplicamos un 2,5% de descuento en la factura del mes 12. Os faltan '+fmt(20000-tot+1)+' para llegar.';
+ else if(n===7)note='Con la opción a 12 meses y un total superior a 20.000€ hay un 2,5% de descuento en la factura del mes 12.';
+ else note='Descuento del 2,5% aplicado sobre el total de '+fmt(tot)+'.';
+ if(up)note+=' El account management incluye el ajuste de 68€ al mes por los servicios elegidos.';
+ A('r-note',e=>e.textContent=note);
+ document.querySelectorAll('.dur-seg button').forEach(x=>x.setAttribute('aria-pressed',String(Number(x.dataset.d)===dur)));
+ document.querySelectorAll('.web-seg [data-w=p]').forEach(x=>x.setAttribute('aria-pressed',String(web)));
+ document.querySelectorAll('.web-seg [data-w=b]').forEach(x=>{x.setAttribute('aria-pressed',String(web&&bil));x.disabled=!web;x.style.opacity=web?1:.5});
+ A('li-c-sub',e=>e.textContent=fmt(cAmt)+' · '+n+' meses');
+ document.querySelectorAll('.li-seg [data-li=c]').forEach(x=>x.setAttribute('aria-pressed',String(liC)));
+ document.querySelectorAll('.li-seg [data-li=o]').forEach(x=>x.setAttribute('aria-pressed',String(liO)));
+ A('bl272',e=>e.textContent=b272);A('bl172',e=>e.textContent=b172);
+ const sel=[n+' meses',web?'planificación de la web nueva'+(bil?' con presentación en Bilbao':''):'',liC?'LinkedIn orgánico':'',liO?'LinkedIn Outreach':'',b272?b272+' blogpost(s) escritos por la redactora':'',b172?b172+' blogpost(s) con IA':''].filter(Boolean).join(', ');
+ const body='Hola Nico,\r\n\r\nAprobamos la propuesta P26-050.\r\nOpciones elegidas: '+sel+'.\r\nTotal sin IVA: '+fmt(tot-disc)+(disc?' (con descuento del 2,5% en la factura del mes 12)':'')+'.\r\n'+pay+'\r\n';
+ document.getElementById('approve').href='mailto:nicolas@enfusion.es?subject='+encodeURIComponent('Aprobación propuesta P26-050 Virtualware')+'&body='+encodeURIComponent(body);
+}
+document.querySelectorAll('.dur-seg button').forEach(x=>x.onclick=()=>{dur=Number(x.dataset.d);renderPlan()});
+document.querySelectorAll('.web-seg [data-w=p]').forEach(x=>x.onclick=()=>{web=!web;if(!web)bil=false;renderPlan()});
+document.querySelectorAll('.web-seg [data-w=b]').forEach(x=>x.onclick=()=>{if(web){bil=!bil;renderPlan()}});
+document.querySelectorAll('.li-seg [data-li=c]').forEach(x=>x.onclick=()=>{liC=!liC;renderPlan()});
+document.querySelectorAll('.li-seg [data-li=o]').forEach(x=>x.onclick=()=>{liO=!liO;renderPlan()});
+document.querySelectorAll('.blogs [data-bl]').forEach(x=>x.onclick=()=>{const s=Number(x.dataset.s);if(x.dataset.bl==='272')b272=Math.max(0,Math.min(24,b272+s));else b172=Math.max(0,Math.min(24,b172+s));renderPlan()});
+renderPlan();
+</script>
 </body>
 </html>
