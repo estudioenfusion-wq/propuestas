@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auditoría de accesibilidad: digebis.com</title>
+<link rel="stylesheet" href="assets/report-style.css">
+</head>
+<body>
+
+  <header class="hero">
+    <div class="inner">
+      <div class="brandbar">
+        <img class="brand-logo" src="assets/thre3-by-tm.svg" alt="THRE3">
+      </div>
+      <nav class="report-nav" aria-label="Navegación del informe">
+        <a href="index.html">Resumen</a>
+        <a href="seo-geo.html">SEO y GEO</a>
+        <a href="performance.html">Rendimiento</a>
+        <a href="accessibility.html" class="report-nav-link active" aria-current="page">Accesibilidad</a>
+        <a href="content-keywords.html">Contenido y keywords</a>
+        <a href="security.html">Seguridad</a>
+        <a href="url-listen.html">Listas de URLs</a>
+      </nav>
+      <div class="kicker">Auditoría de accesibilidad</div>
+      <h1>digebis.com: análisis de accesibilidad (Accessibility)</h1>
+      <p class="lead">Pruebas automatizadas con axe-core, ejecutadas mediante Screaming Frog en las 407 páginas HTML accesibles de <code>digebis.com</code> (Digebis, tienda online de productos de jardinería y paisajismo). Este informe muestra lo extendidas que están las barreras detectables automáticamente y dónde se encuentran las mayores palancas de mejora.</p>
+      <div class="meta-row">
+        <span class="pill">Crawler: <b>Screaming Frog SEO Spider</b></span>
+        <span class="pill">Conjunto de reglas: <b>axe-core (WCAG 2.0/2.1/2.2)</b></span>
+        <span class="pill">Páginas analizadas: <b>407</b></span>
+        <span class="pill">Fecha: <b>10 de noviembre de 2026</b></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+
+  <section id="kpis">
+    <h2><span class="num">01</span>Indicadores clave</h2>
+    <p class="section-sub">Las 407 páginas analizadas presentan incumplimientos WCAG detectables automáticamente, tanto de nivel A como de nivel AA. Como casi todos los incumplimientos aparecen en todas las páginas, la causa está en la plantilla común del tema (Avada/Fusion Builder, WooCommerce) y puede corregirse allí de forma centralizada.</p>
+
+    <div class="grid cols-4">
+      <div class="card kpi bad"><div class="value">100&nbsp;%</div><div class="label">Páginas con al menos 1 incumplimiento WCAG&nbsp;2.0&nbsp;A (407/407)</div></div>
+      <div class="card kpi bad"><div class="value">100&nbsp;%</div><div class="label">Páginas con al menos 1 incumplimiento WCAG&nbsp;AA (407/407), igual que WCAG&nbsp;2.2&nbsp;AA</div></div>
+      <div class="card kpi warn"><div class="value">99,8&nbsp;%</div><div class="label">Páginas con incumplimientos WCAG&nbsp;AAA (406/407)</div></div>
+      <div class="card kpi bad"><div class="value">100&nbsp;%</div><div class="label">Páginas con incumplimientos de «buenas prácticas» (407/407)</div></div>
+    </div>
+
+    <div class="card">
+      <h3>Contexto: Ley Europea de Accesibilidad (European Accessibility Act)</h3>
+      <p>Desde junio de 2025, la Ley Europea de Accesibilidad (European Accessibility Act, EAA) se aplica a los servicios de comercio electrónico en la UE, y por tanto también a tiendas online como la de Digebis. Por ello, los resultados aquí mostrados no son solo una cuestión de usabilidad, sino también un tema con relevancia jurídica. Este informe no sustituye una evaluación jurídica vinculante.</p>
+    </div>
+  </section>
+
+  <section id="disclaimer">
+    <h2><span class="num">02</span>Aviso importante: qué aportan las pruebas automatizadas y qué no</h2>
+    <div class="disclaimer">
+      <span class="ic" aria-hidden="true">!</span>
+      <div>
+        <p><strong>Según su propia documentación, las pruebas automatizadas como axe-core solo detectan aproximadamente entre el 30 y el 50&nbsp;% de todos los problemas de accesibilidad y cubren solo una parte de los criterios WCAG.</strong> Las cifras de este informe son una base sólida y reproducible, pero <strong>no sustituyen</strong> una revisión manual con teclado y lector de pantalla. Recomendamos expresamente realizar dicha revisión manual.</p>
+        <p>Fuente de datos: axe-core mediante Screaming Frog SEO Spider (WCAG 2.0, 2.1 y 2.2, incluido AA, así como buenas prácticas), rastreo del 09/11/2026, 407 páginas HTML con estado 200. Nota: la protección antibots del servidor (Imunify360) bloqueó temporalmente el crawler; algunas mediciones pueden verse afectadas por ello.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="violations">
+    <h2><span class="num">03</span>Tipos de incumplimiento más frecuentes en todo el sitio</h2>
+    <p class="section-sub">Extraído del resumen de incumplimientos de las 407 páginas, ordenado por porcentaje de páginas afectadas. La gravedad corresponde a la clasificación de axe-core.</p>
+
+    <div class="card">
+      <table>
+        <thead><tr><th>Incumplimiento</th><th>Nivel</th><th>Gravedad</th><th>Páginas</th><th>Porcentaje</th></tr></thead>
+        <tbody>
+          <tr><td>Campos de formulario sin etiqueta</td><td>A</td><td>Crítica</td><td>407/407</td><td><b>100&nbsp;%</b></td></tr>
+          <tr><td>Enlaces sin texto discernible</td><td>A</td><td>Grave</td><td>407/407</td><td><b>100&nbsp;%</b></td></tr>
+          <tr><td>Contraste de color insuficiente</td><td>AA</td><td>Grave</td><td>407/407</td><td><b>100&nbsp;%</b></td></tr>
+          <tr><td>Objetivos táctiles demasiado pequeños</td><td>2.2 AA</td><td>Grave</td><td>407/407</td><td><b>100&nbsp;%</b></td></tr>
+          <tr><td>Contenido fuera de regiones (landmarks)</td><td>Buenas prácticas</td><td>Moderada</td><td>407/407</td><td><b>100&nbsp;%</b></td></tr>
+          <tr><td>Regiones (landmarks) no únicas</td><td>Buenas prácticas</td><td>Moderada</td><td>407/407</td><td><b>100&nbsp;%</b></td></tr>
+          <tr><td>Contraste (mejorado)</td><td>AAA</td><td>Grave</td><td>406/407</td><td>99,8&nbsp;%</td></tr>
+          <tr><td>Enlaces con el mismo nombre y distinto destino</td><td>Buenas prácticas</td><td>Leve</td><td>406/407</td><td>99,8&nbsp;%</td></tr>
+          <tr><td>Saltos en los niveles de encabezado</td><td>Buenas prácticas</td><td>Moderada</td><td>333/407</td><td>81,8&nbsp;%</td></tr>
+          <tr><td><code>aria-hidden</code> con elementos enfocables</td><td>A</td><td>Grave</td><td>235/407</td><td>57,7&nbsp;%</td></tr>
+          <tr><td>Imágenes sin texto alternativo</td><td>A</td><td>Crítica</td><td>216/407</td><td>53,1&nbsp;%</td></tr>
+          <tr><td>Enlaces distinguibles solo por el color</td><td>A</td><td>Grave</td><td>208/407</td><td>51,1&nbsp;%</td></tr>
+          <tr><td>iframes no comprobables (revisar manualmente)</td><td>Aviso</td><td>Revisar</td><td>110/407</td><td>27,0&nbsp;%</td></tr>
+          <tr><td>Atributos ARIA con valores no válidos</td><td>A</td><td>Crítica</td><td>18/407</td><td>4,4&nbsp;%</td></tr>
+          <tr><td>Encabezados vacíos</td><td>Buenas prácticas</td><td>Leve</td><td>7/407</td><td>1,7&nbsp;%</td></tr>
+          <tr><td>iframes sin título</td><td>A</td><td>Grave</td><td>3/407</td><td>0,7&nbsp;%</td></tr>
+          <tr><td>Atributos ARIA no permitidos</td><td>A</td><td>Crítica</td><td>1/407</td><td>0,2&nbsp;%</td></tr>
+          <tr><td><code>&lt;li&gt;</code> fuera de listas</td><td>A</td><td>Grave</td><td>1/407</td><td>0,2&nbsp;%</td></tr>
+          <tr><td>Rol ARIA inadecuado</td><td>Buenas prácticas</td><td>Leve</td><td>1/407</td><td>0,2&nbsp;%</td></tr>
+        </tbody>
+      </table>
+
+      <div class="bar-list" role="img" aria-label="Gráfico de barras de los tipos de incumplimiento más frecuentes en 407 páginas: campos de formulario sin etiqueta, enlaces sin texto discernible, contraste de color AA, objetivos táctiles demasiado pequeños, contenido fuera de regiones y regiones no únicas, 100 por ciento cada uno; saltos en los niveles de encabezado 81,8 por ciento; aria-hidden con elementos enfocables 57,7 por ciento; imágenes sin texto alternativo 53,1 por ciento; enlaces distinguibles solo por el color 51,1 por ciento; iframes no comprobables 27,0 por ciento; valores ARIA no válidos 4,4 por ciento.">
+        <div class="bar-item"><div class="bar-label"><span>Campos de formulario sin etiqueta</span><b>100&nbsp;% (407/407)</b></div><div class="bar-track"><div class="bar-fill bad" style="width:100%"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>Enlaces sin texto discernible</span><b>100&nbsp;% (407/407)</b></div><div class="bar-track"><div class="bar-fill bad" style="width:100%"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>Contraste de color insuficiente (AA)</span><b>100&nbsp;% (407/407)</b></div><div class="bar-track"><div class="bar-fill bad" style="width:100%"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>Objetivos táctiles demasiado pequeños (2.2 AA)</span><b>100&nbsp;% (407/407)</b></div><div class="bar-track"><div class="bar-fill bad" style="width:100%"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>Contenido fuera de regiones (landmarks)</span><b>100&nbsp;% (407/407)</b></div><div class="bar-track"><div class="bar-fill bad" style="width:100%"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>Regiones (landmarks) no únicas</span><b>100&nbsp;% (407/407)</b></div><div class="bar-track"><div class="bar-fill bad" style="width:100%"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>Saltos en los niveles de encabezado</span><b>81,8&nbsp;% (333/407)</b></div><div class="bar-track"><div class="bar-fill bad" style="width:81.8%"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>aria-hidden con elementos enfocables</span><b>57,7&nbsp;% (235/407)</b></div><div class="bar-track"><div class="bar-fill warn" style="width:57.7%"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>Imágenes sin texto alternativo</span><b>53,1&nbsp;% (216/407)</b></div><div class="bar-track"><div class="bar-fill warn" style="width:53.1%"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>Enlaces distinguibles solo por el color</span><b>51,1&nbsp;% (208/407)</b></div><div class="bar-track"><div class="bar-fill warn" style="width:51.1%"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>iframes no comprobables</span><b>27,0&nbsp;% (110/407)</b></div><div class="bar-track"><div class="bar-fill" style="width:27%"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>Atributos ARIA con valores no válidos</span><b>4,4&nbsp;% (18/407)</b></div><div class="bar-track"><div class="bar-fill" style="width:4.4%"></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="top3">
+    <h2><span class="num">04</span>Los 4 problemas principales en detalle</h2>
+    <p class="section-sub">Estos patrones explican la mayor parte de los incumplimientos. Como referencia para todos los incumplimientos presentes en todo el sitio sirve la página de inicio <a class="url-link" href="https://digebis.com/" target="_blank" rel="noopener noreferrer">https://digebis.com/</a>.</p>
+
+    <div class="findings">
+      <div class="finding high">
+        <span class="badge high">Crítica</span><span class="badge low">100&nbsp;% de las páginas</span>
+        <h3>1. Campos de formulario sin etiqueta</h3>
+        <p>En <b>las 407 páginas</b> hay campos de entrada sin una etiqueta accesible (WCAG 1.3.1 y 4.1.2, nivel A). Como afecta a todas las páginas, la causa está muy probablemente en un elemento global como el campo de búsqueda, el formulario del boletín o el widget del carrito en la cabecera o el pie de página. Los lectores de pantalla anuncian estos campos solo como «campo de edición», sin indicar su finalidad.</p>
+        <div class="evidence">Solución: asignar a cada campo un <code>&lt;label for="..."&gt;</code> visible o, donde no sea posible una etiqueta visible, un <code>aria-label</code> (p. ej., «Buscar productos»). Un texto de marcador de posición por sí solo no basta.</div>
+      </div>
+
+      <div class="finding high">
+        <span class="badge high">Grave</span><span class="badge low">100&nbsp;% de las páginas</span>
+        <h3>2. Enlaces sin texto discernible</h3>
+        <p><b>Las 407 páginas</b> contienen enlaces sin texto discernible (WCAG 2.4.4 y 4.1.2, nivel A). Esto coincide con el hallazgo SEO «enlaces internos sin texto de anclaje» en las 407 páginas del <a href="seo-geo.html">informe de SEO y GEO</a>. Las causas típicas son enlaces de icono (carrito, redes sociales, logotipo) sin alternativa textual. Además, 406 páginas tienen enlaces con el mismo nombre pero distinto destino.</p>
+        <div class="evidence">Solución: dotar a los enlaces de icono de un <code>aria-label</code> descriptivo o de texto oculto visualmente (p. ej., «Ver carrito»). Doble beneficio: mejor uso con lectores de pantalla y señales más claras para los buscadores.</div>
+      </div>
+
+      <div class="finding high">
+        <span class="badge high">Grave</span><span class="badge low">100&nbsp;% de las páginas</span>
+        <h3>3. Contraste de color e identificación de enlaces</h3>
+        <p>El contraste insuficiente afecta a <b>las 407 páginas</b> (AA) y a 406 páginas en la comprobación AAA, más estricta. En 208 páginas (51,1&nbsp;%), los enlaces dentro del texto solo se distinguen del texto circundante por el color (WCAG 1.4.1).</p>
+        <p>WCAG AA exige un contraste mínimo de <b>4,5:1</b> para texto normal y de <b>3:1</b> para texto grande (a partir de 24px o 19px en negrita).</p>
+        <div class="evidence">Solución: comprobar los colores de texto y de fondo del tema frente a los umbrales AA y usar variantes más oscuras. Subrayar además los enlaces dentro del texto. Página de ejemplo para el color de enlace: <a class="url-link" href="https://digebis.com/vela-de-sombra-triangular-5m-naturelle-de-yute/" target="_blank" rel="noopener noreferrer">/vela-de-sombra-triangular-5m-naturelle-de-yute/</a>.</div>
+      </div>
+
+      <div class="finding high">
+        <span class="badge high">Grave</span><span class="badge low">Del 51 al 100&nbsp;% de las páginas</span>
+        <h3>4. Objetivos táctiles, elementos enfocables ocultos e imágenes</h3>
+        <p>Los objetivos táctiles demasiado pequeños (WCAG 2.2, 2.5.8) afectan a <b>las 407 páginas</b>, algo especialmente relevante para quienes compran desde el móvil. En 235 páginas (57,7&nbsp;%) hay elementos enfocables dentro de zonas con <code>aria-hidden="true"</code>: quienes navegan con teclado llegan a elementos que los lectores de pantalla no anuncian. En 216 páginas (53,1&nbsp;%) faltan textos alternativos en las imágenes, sobre todo en las páginas de producto.</p>
+        <div class="evidence">Solución: llevar los objetivos interactivos a un mínimo de 24 × 24 píxeles CSS; aplicar <code>tabindex="-1"</code> o <code>inert</code> a los elementos enfocables en zonas ocultas (p. ej., duplicados de sliders, menús off-canvas); mantener textos alternativos descriptivos en las imágenes de producto (véanse también los hallazgos sobre imágenes en el <a href="seo-geo.html">informe de SEO y GEO</a>).</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="positive">
+    <h2><span class="num">05</span>Lo que ya funciona bien</h2>
+    <p class="section-sub">Aunque los resultados automatizados son claros, hay buenos puntos de partida.</p>
+
+    <div class="findings">
+      <div class="finding good">
+        <span class="badge good">Bien</span>
+        <h3>Pocos errores de ARIA y de estructura de listas</h3>
+        <p>Los valores ARIA no válidos aparecen solo en 18 páginas; los atributos ARIA no permitidos, los <code>&lt;li&gt;</code> fuera de listas y los roles ARIA inadecuados, solo en 1 página cada uno. Los encabezados vacíos afectan a 7 páginas y los títulos de iframe ausentes solo a 3 (p. ej., <a class="url-link" href="https://digebis.com/contacto/" target="_blank" rel="noopener noreferrer">/contacto/</a>). Estos puntos se pueden corregir de forma rápida y específica.</p>
+      </div>
+      <div class="finding good">
+        <span class="badge good">Bien</span>
+        <h3>Causas centrales, solución central</h3>
+        <p>La mayoría de los incumplimientos aparecen prácticamente en todas las páginas. Esto significa que unas pocas correcciones en la plantilla común del tema tienen efecto inmediato en las 407 páginas. El esfuerzo es bastante menor de lo que sugieren las cifras.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="recommendations">
+    <h2><span class="num">06</span>Recomendaciones principales según esfuerzo y beneficio</h2>
+    <p class="section-sub">Primero las medidas más eficaces y que menos esfuerzo requieren.</p>
+
+    <div class="top10">
+      <div class="action">
+        <div class="rank">1</div>
+        <div>
+          <h3>Etiquetar los campos de formulario globales</h3>
+          <p>Afecta a 407 páginas (crítica, nivel A). Añadir etiquetas o <code>aria-label</code> para la búsqueda, el boletín y campos similares en la cabecera o el pie de página.</p>
+          <div class="tag-row"><span class="badge high">Impacto alto</span><span class="badge low">Esfuerzo bajo</span></div>
+        </div>
+      </div>
+      <div class="action">
+        <div class="rank">2</div>
+        <div>
+          <h3>Dotar a los enlaces de icono de un nombre accesible</h3>
+          <p>Afecta a 407 páginas. Se solapa con la recomendación SEO sobre textos de anclaje ausentes del <a href="seo-geo.html">informe de SEO y GEO</a>.</p>
+          <div class="tag-row"><span class="badge high">Impacto alto</span><span class="badge low">Esfuerzo bajo</span></div>
+        </div>
+      </div>
+      <div class="action">
+        <div class="rank">3</div>
+        <div>
+          <h3>Ajustar el contraste de color y la presentación de enlaces en el tema</h3>
+          <p>Contraste AA en 407 páginas, enlaces identificables solo por el color en 208 páginas. Corregir los colores de forma centralizada en el tema y subrayar los enlaces.</p>
+          <div class="tag-row"><span class="badge high">Impacto alto</span><span class="badge med">Esfuerzo medio</span></div>
+        </div>
+      </div>
+      <div class="action">
+        <div class="rank">4</div>
+        <div>
+          <h3>Ampliar los objetivos táctiles</h3>
+          <p>Afecta a 407 páginas (WCAG 2.2 AA). Llevar botones, selectores de cantidad e iconos a un mínimo de 24 × 24 píxeles CSS.</p>
+          <div class="tag-row"><span class="badge high">Impacto alto</span><span class="badge med">Esfuerzo medio</span></div>
+        </div>
+      </div>
+      <div class="action">
+        <div class="rank">5</div>
+        <div>
+          <h3>Depurar las zonas con aria-hidden</h3>
+          <p>Afecta a 235 páginas. Excluir del orden de tabulación los elementos enfocables situados en zonas ocultas.</p>
+          <div class="tag-row"><span class="badge med">Impacto medio</span><span class="badge med">Esfuerzo medio</span></div>
+        </div>
+      </div>
+      <div class="action">
+        <div class="rank">6</div>
+        <div>
+          <h3>Mantener textos alternativos en las imágenes de producto</h3>
+          <p>Afecta a 216 páginas. También es un tema SEO: según el rastreo, en todo el sitio hay 1.608 textos alternativos de imagen vacíos y en 614 imágenes falta el atributo (véase el <a href="seo-geo.html">informe de SEO y GEO</a>).</p>
+          <div class="tag-row"><span class="badge med">Impacto medio</span><span class="badge med">Esfuerzo medio</span></div>
+        </div>
+      </div>
+      <div class="action">
+        <div class="rank">7</div>
+        <div>
+          <h3>Unificar las regiones (landmarks) y la estructura de encabezados</h3>
+          <p>Contenido fuera de regiones y regiones no únicas en 407 páginas, saltos en los niveles de encabezado en 333 páginas. Usar correctamente <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code> y <code>&lt;footer&gt;</code> y dar nombre a las navegaciones múltiples.</p>
+          <div class="tag-row"><span class="badge med">Impacto medio</span><span class="badge med">Esfuerzo medio</span></div>
+        </div>
+      </div>
+      <div class="action">
+        <div class="rank">8</div>
+        <div>
+          <h3>Corregir errores menores aislados</h3>
+          <p>Valores ARIA no válidos (18 páginas), encabezados vacíos (7), iframes sin título (3), así como casos aislados de atributos ARIA, roles y listas.</p>
+          <div class="tag-row"><span class="badge low">Impacto menor</span><span class="badge low">Esfuerzo bajo</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="outlook">
+    <h2><span class="num">07</span>Perspectiva: próximos pasos recomendados</h2>
+    <p class="section-sub">Las herramientas automatizadas solo cubren una parte de los criterios WCAG (véase el apartado 02). El siguiente paso es una revisión manual, especialmente de cara a la Ley Europea de Accesibilidad (European Accessibility Act).</p>
+    <div class="card">
+      <h3>Recomendado como paso siguiente</h3>
+      <ul class="tight">
+        <li><b>Revisión manual con teclado</b> de todo el proceso de compra: navegación, filtros de producto, carrito, checkout y cuenta, incluido el orden del foco y el foco visible.</li>
+        <li><b>Revisión manual con lector de pantalla</b> con <b>NVDA</b> (Windows) y <b>VoiceOver</b> (macOS/iOS).</li>
+        <li>Revisar manualmente de forma específica las 110 páginas con iframes no comprobables (contenido incrustado).</li>
+      </ul>
+      <p class="small-note">Solo la combinación de pruebas automatizadas, revisión manual e, idealmente, pruebas con usuarios con discapacidad ofrece una visión completa.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>Metodología:</b> pruebas automatizadas con axe-core (WCAG 2.0, 2.1, 2.2 y buenas prácticas) mediante Screaming Frog SEO Spider en 407 páginas HTML de <code>digebis.com</code> (rastreo del 09/11/2026). Según axe-core, las pruebas automatizadas solo detectan aproximadamente entre el 30 y el 50&nbsp;% de todos los problemas de accesibilidad; se recomienda una revisión manual con teclado y lector de pantalla.</p>
+    <p><a href="index.html">← Volver al resumen del informe</a></p>
+  </footer>
+
+  </div>
+</body>
+</html>

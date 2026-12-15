@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auditoría de rendimiento PageSpeed: digebis.com</title>
+<link rel="stylesheet" href="assets/report-style.css">
+</head>
+<body>
+
+  <header class="hero">
+    <div class="inner">
+      <div class="brandbar">
+        <img class="brand-logo" src="assets/thre3-by-tm.svg" alt="THRE3">
+      </div>
+      <nav class="report-nav" aria-label="Navegación de informes">
+        <a href="index.html">Resumen</a>
+        <a href="seo-geo.html">SEO y GEO</a>
+        <a href="performance.html" class="report-nav-link active" aria-current="page">Rendimiento</a>
+        <a href="accessibility.html">Accesibilidad</a>
+        <a href="content-keywords.html">Contenido y keywords</a>
+        <a href="security.html">Seguridad</a>
+        <a href="url-listen.html">Listas de URLs</a>
+      </nav>
+      <div class="kicker">Auditoría de rendimiento</div>
+      <h1>digebis.com: auditoría de rendimiento PageSpeed (Lighthouse, móvil)</h1>
+      <p class="lead">Un análisis de las métricas de tiempo de carga de <code>digebis.com</code> (Digebis, distribuidor de productos de jardinería y paisajismo, WordPress + WooCommerce) basado en la API de Google PageSpeed Insights. El resultado: 278 de 347 páginas medidas (80,1&nbsp;%) se sitúan en el rango «Deficiente» de Largest Contentful Paint, y las páginas de producto alcanzan valores de LCP de 21 a 47 segundos.</p>
+      <div class="meta-row">
+        <span class="pill">Rastreador: <b>Screaming Frog SEO Spider</b></span>
+        <span class="pill">Fuente de datos: <b>API de Google PageSpeed Insights (móvil, parcial)</b></span>
+        <span class="pill">Páginas medidas: <b>347 de 407</b></span>
+        <span class="pill">Fecha: <b>10 de noviembre de 2026</b></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+
+  <section id="data-caveats">
+    <h2><span class="num">00</span>Notas importantes sobre la base de datos</h2>
+    <div class="findings">
+      <div class="finding med">
+        <span class="badge med">Medición parcial</span>
+        <h3>Solo se midieron 347 de 407 páginas HTML</h3>
+        <p>PageSpeed Insights midió 347 de las 407 páginas HTML internas con estado 200. Para 60 páginas no hay valores porque se agotó la cuota de la API. <b>Todas las valoraciones de este informe se refieren exclusivamente a estas 347 páginas.</b></p>
+      </div>
+      <div class="finding high">
+        <span class="badge high">Distorsión de la medición</span>
+        <h3>Muchos valores «buenos» proceden probablemente de la página de verificación anti-bots</h3>
+        <p>El servidor utiliza la protección anti-bots Imunify360, que bloqueó temporalmente el rastreador durante la auditoría. Una gran parte de las 69 mediciones «buenas» muestra un patrón llamativamente idéntico: puntuación 100, LCP de aprox. 0,78 a 0,83&nbsp;s, TBT 0, CLS 0. Este patrón indica con fuerza que PageSpeed Insights midió la página de verificación anti-bots de Imunify, no la página real. <b>Por tanto, estos valores no deben considerarse éxitos reales</b>; la proporción real de páginas lentas probablemente sea incluso mayor.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="hero-kpi">
+    <h2><span class="num">01</span>Conclusión principal: el 80,1&nbsp;% de las páginas medidas está en el rango «Deficiente» (LCP)</h2>
+    <p class="section-sub"><b>278 de 347 páginas medidas (80,1&nbsp;%)</b> entran en la categoría «Deficiente» (&gt; 4&nbsp;s) de Largest Contentful Paint (LCP). Ninguna página se sitúa en el rango «Necesita mejorar». <b>69 páginas (19,9&nbsp;%)</b> aparecen como «Bueno» (≤ 2,5&nbsp;s), aunque una gran parte corresponde probablemente a la página de verificación anti-bots (ver notas arriba).</p>
+
+    <div class="grid cols-3">
+      <div class="card kpi bad"><div class="value">278 (80,1&nbsp;%)</div><div class="label">Páginas «Deficiente»: LCP &gt; 4&nbsp;s</div></div>
+      <div class="card kpi warn"><div class="value">0</div><div class="label">Páginas «Necesita mejorar»: LCP de 2,5 a 4&nbsp;s</div></div>
+      <div class="card kpi warn"><div class="value">69 (19,9&nbsp;%)</div><div class="label">Páginas «Bueno»: LCP ≤ 2,5&nbsp;s (en su mayoría probablemente la página de verificación anti-bots)</div></div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <div class="donut-row">
+        <div class="donut" role="img" aria-label="Gráfico de anillo con la distribución de LCP de 347 páginas medidas: 278 páginas (80,1 por ciento) Deficiente, 0 páginas Necesita mejorar, 69 páginas (19,9 por ciento) Bueno, estas últimas en su mayoría probablemente la página de verificación anti-bots"
+             style="background:conic-gradient(var(--primary) 0 80.12%, var(--green) 80.12% 100%);"></div>
+        <div class="legend">
+          <div><span class="dot" style="background:var(--primary)"></span><b>278 (80,1&nbsp;%)</b> Deficiente (LCP &gt; 4&nbsp;s)</div>
+          <div><span class="dot" style="background:var(--ai-yellow)"></span><b>0</b> Necesita mejorar (LCP de 2,5 a 4&nbsp;s)</div>
+          <div><span class="dot" style="background:var(--green)"></span><b>69 (19,9&nbsp;%)</b> Bueno (LCP ≤ 2,5&nbsp;s), con reservas</div>
+        </div>
+      </div>
+      <table style="margin-top:22px;">
+        <thead><tr><th>Categoría LCP</th><th>Umbral</th><th>Páginas</th><th>Proporción</th></tr></thead>
+        <tbody>
+          <tr><td>Deficiente</td><td>&gt; 4&nbsp;s</td><td>278</td><td>80,1&nbsp;%</td></tr>
+          <tr><td>Necesita mejorar</td><td>2,5 a 4&nbsp;s</td><td>0</td><td>0&nbsp;%</td></tr>
+          <tr><td>Bueno (con reservas)</td><td>≤ 2,5&nbsp;s</td><td>69</td><td>19,9&nbsp;%</td></tr>
+          <tr><td>No medidas (cuota agotada)</td><td>-</td><td>60</td><td>fuera de la base</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="template-bug">
+    <h2><span class="num">02</span>Crítico: plantilla de página de producto con LCP de hasta 65,7&nbsp;s y desplazamientos de diseño</h2>
+    <p class="section-sub">No se trata de una página aislada, sino de toda la plantilla de página de producto, que se sale extremadamente de lo normal: puntuación de 10 a 30, LCP de 21 a 47&nbsp;s y CLS de 0,43 a 0,56 (límite 0,25).</p>
+
+    <div class="findings">
+      <div class="finding high">
+        <span class="badge high">Crítico</span><span class="badge low">Se recomienda ticket de error</span>
+        <h3>Valores de LCP de más de 40 segundos son un problema de implementación de la plantilla</h3>
+        <p>Las páginas de producto muestran típicamente valores de LCP de entre 21 y 47&nbsp;s, y el caso extremo <a class="url-link" href="https://digebis.com/alcorques-de-acero-galvanizado-redondos/" target="_blank" rel="noopener noreferrer"><code>/alcorques-de-acero-galvanizado-redondos/</code></a> alcanza incluso <b>65,7&nbsp;s</b>. Además, el CLS de 0,43 a 0,56 supera claramente el límite de 0,25. En consonancia, 1.136 imágenes carecen de atributos de tamaño (width/height) y 250 imágenes superan los 100&nbsp;kB. Esto debe tratarse como un <b>ticket de error para la plantilla de producto</b>, no como una optimización de páginas individuales.</p>
+        <table style="margin-top:14px;">
+          <thead><tr><th>URL</th><th>LCP</th><th>Puntuación de rendimiento</th></tr></thead>
+          <tbody>
+            <tr><td><a class="url-link" href="https://digebis.com/alcorques-de-acero-galvanizado-redondos/" target="_blank" rel="noopener noreferrer"><code>/alcorques-de-acero-galvanizado-redondos/</code></a></td><td><b>65,7&nbsp;s</b></td><td>20</td></tr>
+            <tr><td><a class="url-link" href="https://digebis.com/bordura-de-acero-galvanizado-gartenprofil3000-z/" target="_blank" rel="noopener noreferrer"><code>/bordura-de-acero-galvanizado-gartenprofil3000-z/</code></a></td><td>47,0&nbsp;s</td><td>11</td></tr>
+            <tr><td><a class="url-link" href="https://digebis.com/bordura-de-acero-inoxidable-gartenprofil3000-s/" target="_blank" rel="noopener noreferrer"><code>/bordura-de-acero-inoxidable-gartenprofil3000-s/</code></a></td><td>45,7&nbsp;s</td><td>sin dato</td></tr>
+            <tr><td><a class="url-link" href="https://digebis.com/bordillo-easyway-pro-composite-marron-rollo-20mx45mmx135cm/" target="_blank" rel="noopener noreferrer"><code>/bordillo-easyway-pro-composite-marron-rollo-20mx45mmx135cm/</code></a></td><td>41,2&nbsp;s</td><td>sin dato</td></tr>
+            <tr><td><a class="url-link" href="https://www.digebis.com/compostador-bokashi/" target="_blank" rel="noopener noreferrer"><code>www.digebis.com/compostador-bokashi/</code></a></td><td>sin dato</td><td><b>9</b></td></tr>
+          </tbody>
+        </table>
+        <div class="evidence">Solución: perfilar la plantilla de producto de WooCommerce (Avada/Fusion Builder): servir la galería de imágenes y la imagen principal con dimensiones fijas, priorizar la imagen LCP e identificar los elementos de carga diferida que provocan los desplazamientos de diseño.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="worst-pages">
+    <h2><span class="num">03</span>Lentitud por tipo de página</h2>
+    <p class="section-sub">Los valores siguen claramente a las plantillas. Por eso conviene optimizar a nivel de plantilla, no página por página.</p>
+
+    <div class="card">
+      <table>
+        <thead><tr><th>Tipo de página</th><th>Puntuación típica</th><th>LCP típico</th><th>CLS</th></tr></thead>
+        <tbody>
+          <tr><td>Páginas de producto</td><td>10 a 30</td><td>21 a 47&nbsp;s</td><td>0,43 a 0,56 (malo)</td></tr>
+          <tr><td>Artículos del blog</td><td>30 a 46</td><td>10 a 27&nbsp;s</td><td>cercano a 0</td></tr>
+          <tr><td>Páginas de categoría</td><td>40 a 59</td><td>4,4 a 6,9&nbsp;s</td><td>sin dato</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <h3 style="margin-top:0;">Ejemplos de páginas de categoría</h3>
+      <table>
+        <thead><tr><th>Página</th><th>Puntuación</th><th>LCP</th></tr></thead>
+        <tbody>
+          <tr><td><a class="url-link" href="https://digebis.com/fundas-para-muebles-de-exterior-easy-cover/" target="_blank" rel="noopener noreferrer"><code>/fundas-para-muebles-de-exterior-easy-cover/</code></a></td><td>59</td><td>4,5&nbsp;s</td></tr>
+          <tr><td><a class="url-link" href="https://digebis.com/tienda/" target="_blank" rel="noopener noreferrer"><code>/tienda/</code></a></td><td>48</td><td>4,4&nbsp;s</td></tr>
+          <tr><td><a class="url-link" href="https://digebis.com/velas-de-sombra/" target="_blank" rel="noopener noreferrer"><code>/velas-de-sombra/</code></a></td><td>40</td><td>5,7&nbsp;s</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid cols-2" style="margin-top:20px;">
+      <div class="card kpi bad">
+        <div class="value">Puntuación 37</div>
+        <div class="label">Página de inicio (<a class="url-link" href="https://digebis.com/" target="_blank" rel="noopener noreferrer"><code>/</code></a>): LCP 39,3&nbsp;s, TBT 1.156&nbsp;ms, CLS 0,017. La página más importante del dominio está claramente en el rango «Deficiente».</div>
+      </div>
+      <div class="card kpi warn">
+        <div class="value">Puntuación 59</div>
+        <div class="label">Mejor medición real entre los ejemplos: <a class="url-link" href="https://digebis.com/fundas-para-muebles-de-exterior-easy-cover/" target="_blank" rel="noopener noreferrer"><code>/fundas-para-muebles-de-exterior-easy-cover/</code></a> con LCP de 4,5&nbsp;s, pero también aquí sigue en «Deficiente».</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="opportunities">
+    <h2><span class="num">04</span>Potencial de optimización en todo el sitio (oportunidades de PageSpeed)</h2>
+    <p class="section-sub">Número de páginas afectadas (base: 407 páginas HTML) y ahorro potencial según PageSpeed Insights.</p>
+
+    <div class="card">
+      <h3 style="margin-top:0;">Páginas afectadas por optimización</h3>
+      <div class="bar-list">
+        <div class="bar-item"><div class="bar-label"><span>Usar candidatos a preconnect</span><b>406/407</b></div><div class="bar-track"><div class="bar-fill bad" style="width:99.8%"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>Recursos que bloquean el renderizado</span><b>283/407</b></div><div class="bar-track"><div class="bar-fill bad" style="width:69.5%"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>Duración de la caché</span><b>283/407</b></div><div class="bar-track"><div class="bar-fill bad" style="width:69.5%"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>Mejorar la entrega de imágenes</span><b>283/407</b></div><div class="bar-track"><div class="bar-fill bad" style="width:69.5%"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>JavaScript heredado</span><b>283/407</b></div><div class="bar-track"><div class="bar-fill bad" style="width:69.5%"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>Tiempo de ejecución de JS</span><b>283/407</b></div><div class="bar-track"><div class="bar-fill bad" style="width:69.5%"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>Trabajo del hilo principal</span><b>283/407</b></div><div class="bar-track"><div class="bar-fill bad" style="width:69.5%"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>Font Display</span><b>281/407</b></div><div class="bar-track"><div class="bar-fill bad" style="width:69%"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>Cargas útiles demasiado grandes</span><b>281/407</b></div><div class="bar-track"><div class="bar-fill bad" style="width:69%"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>JavaScript sin usar</span><b>278/407</b></div><div class="bar-track"><div class="bar-fill bad" style="width:68.3%"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>CSS sin usar</span><b>273/407</b></div><div class="bar-track"><div class="bar-fill bad" style="width:67.1%"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>Reflow forzado</span><b>267/407</b></div><div class="bar-track"><div class="bar-fill bad" style="width:65.6%"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>Causantes de desplazamientos de diseño</span><b>249/407</b></div><div class="bar-track"><div class="bar-fill warn" style="width:61.2%"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>Descubrimiento de la solicitud LCP</span><b>158/407</b></div><div class="bar-track"><div class="bar-fill warn" style="width:38.8%"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>Tamaño del DOM</span><b>139/407</b></div><div class="bar-track"><div class="bar-fill warn" style="width:34.2%"></div></div></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <h3 style="margin-top:0;">Ahorro potencial por optimización</h3>
+      <table>
+        <thead><tr><th>Optimización</th><th>Páginas afectadas</th><th>Total</th><th>Ø por página</th></tr></thead>
+        <tbody>
+          <tr><td>Recursos que bloquean el renderizado</td><td>283</td><td>3.701.940&nbsp;ms</td><td><b>13.081&nbsp;ms</b></td></tr>
+          <tr><td>JavaScript sin usar</td><td>278</td><td>316&nbsp;MB</td><td>1,14&nbsp;MB y 5.988&nbsp;ms</td></tr>
+          <tr><td>Entrega de imágenes</td><td>283</td><td>262&nbsp;MB</td><td>0,93&nbsp;MB</td></tr>
+          <tr><td>Duración de la caché</td><td>283</td><td>152&nbsp;MB</td><td>0,54&nbsp;MB</td></tr>
+          <tr><td>CSS sin usar</td><td>273</td><td>55,6&nbsp;MB</td><td>0,20&nbsp;MB</td></tr>
+          <tr><td>Font Display</td><td>281</td><td>sin dato</td><td>1.167&nbsp;ms</td></tr>
+          <tr><td>Preconnect</td><td>406</td><td>sin dato</td><td>998&nbsp;ms</td></tr>
+          <tr><td>JavaScript heredado</td><td>283</td><td>sin dato</td><td>32&nbsp;KB</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="findings" style="margin-top:20px;">
+      <div class="finding high">
+        <span class="badge high">Mayor medida individual</span>
+        <h3>Los recursos que bloquean el renderizado cuestan de media 13 segundos por página</h3>
+        <p>Los recursos que bloquean el renderizado afectan a 283 páginas y, según PageSpeed Insights, ofrecen un ahorro potencial de <b>Ø 13.081&nbsp;ms por página</b> (3.701.940&nbsp;ms en total). Junto con el JavaScript sin usar (Ø 1,14&nbsp;MB y 5.988&nbsp;ms por página), es la mayor palanca para todo el sitio web.</p>
+      </div>
+      <div class="finding med">
+        <span class="badge med">Sostenibilidad</span>
+        <h3>Valor de CO2 elevado en 20 URLs</h3>
+        <p>20 URLs reciben la calificación de CO2 F, consecuencia directa de las cargas útiles grandes (281 páginas con cargas útiles demasiado grandes).</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="whats-good">
+    <h2><span class="num">05</span>Lo que ya funciona bien</h2>
+    <p class="section-sub">Los datos ofrecen pocos hallazgos positivos reales; los pocos puntos fiables son:</p>
+    <ul class="checklist">
+      <li><span class="ic yes">✓</span><div><b>Artículos del blog:</b> CLS cercano a 0, la plantilla del blog apenas provoca desplazamientos de diseño.</div></li>
+      <li><span class="ic yes">✓</span><div><b>Página de inicio:</b> CLS 0,017, estable dentro del rango bueno.</div></li>
+      <li><span class="ic warn">!</span><div><b>Las páginas de categoría</b> son, con un LCP de 4,4 a 6,9&nbsp;s, las mediciones reales más rápidas y se sitúan justo por encima del límite de 4&nbsp;s. Aquí es realista dar un salto hacia «Necesita mejorar» con poco esfuerzo.</div></li>
+      <li><span class="ic no">✗</span><div><b>Las 69 mediciones «buenas»</b> no se consideran deliberadamente un éxito, ya que en su mayoría muestran probablemente la página de verificación anti-bots.</div></li>
+    </ul>
+  </section>
+
+  <section id="actions">
+    <h2><span class="num">06</span>Recomendaciones: ordenadas por esfuerzo/beneficio</h2>
+    <p class="section-sub">Medidas priorizadas para resolver los problemas de LCP en todo el sitio.</p>
+
+    <div class="top10">
+      <div class="action">
+        <div class="rank">1</div>
+        <div>
+          <h3>Cargar los recursos que bloquean el renderizado de forma asíncrona o con defer</h3>
+          <p>Afecta a 283 páginas con un ahorro potencial de Ø 13.081&nbsp;ms. La mayor palanca individual para todo el sitio web.</p>
+          <div class="tag-row"><span class="badge high">Alto impacto</span><span class="badge med">Esfuerzo medio</span></div>
+        </div>
+      </div>
+      <div class="action">
+        <div class="rank">2</div>
+        <div>
+          <h3>Revisar la plantilla de página de producto como ticket de error</h3>
+          <p>LCP de 21 a 47&nbsp;s (caso extremo 65,7&nbsp;s) y CLS de 0,43 a 0,56. Servir las imágenes con width/height (1.136 imágenes sin atributos de tamaño) y priorizar la imagen LCP.</p>
+          <div class="tag-row"><span class="badge high">Crítico</span><span class="badge med">Esfuerzo medio</span></div>
+        </div>
+      </div>
+      <div class="action">
+        <div class="rank">3</div>
+        <div>
+          <h3>Reducir el JavaScript y el CSS sin usar</h3>
+          <p>JS sin usar: 278 páginas, Ø 1,14&nbsp;MB y 5.988&nbsp;ms. CSS sin usar: 273 páginas, Ø 0,20&nbsp;MB. Cargar los módulos de Avada/Fusion Builder y los plugins solo donde se necesiten.</p>
+          <div class="tag-row"><span class="badge high">Alto impacto</span><span class="badge med">Esfuerzo medio a alto</span></div>
+        </div>
+      </div>
+      <div class="action">
+        <div class="rank">4</div>
+        <div>
+          <h3>Comprimir imágenes y usar formatos modernos</h3>
+          <p>Entrega de imágenes: 283 páginas, Ø 0,93&nbsp;MB de ahorro por página; 250 imágenes de más de 100&nbsp;kB.</p>
+          <div class="tag-row"><span class="badge high">Alto impacto</span><span class="badge low">Esfuerzo bajo</span></div>
+        </div>
+      </div>
+      <div class="action">
+        <div class="rank">5</div>
+        <div>
+          <h3>Configurar caché, preconnect y Font Display</h3>
+          <p>La duración de la caché (283 páginas, Ø 0,54&nbsp;MB), el preconnect (406 páginas, Ø 998&nbsp;ms) y Font Display (281 páginas, Ø 1.167&nbsp;ms) se pueden resolver en gran parte mediante la configuración de LiteSpeed Cache y del tema.</p>
+          <div class="tag-row"><span class="badge med">Impacto medio</span><span class="badge low">Esfuerzo bajo</span></div>
+        </div>
+      </div>
+      <div class="action">
+        <div class="rank">6</div>
+        <div>
+          <h3>Permitir el acceso de las herramientas de medición en la protección anti-bots y volver a medir</h3>
+          <p>Configurar Imunify360 para que PageSpeed Insights y los rastreadores legítimos no sean redirigidos a la página de verificación. Después, volver a medir las 407 páginas con cuota de API suficiente para obtener valores fiables de las 60 páginas que faltan y de las 69 dudosas.</p>
+          <div class="tag-row"><span class="badge med">Calidad de los datos</span><span class="badge low">Esfuerzo bajo</span></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="small-note" style="margin-top:20px;">Según Google, las Core Web Vitals son un factor de posicionamiento. Consulta también el informe <a href="seo-geo.html">SEO y GEO</a>.</p>
+  </section>
+
+  <footer>
+    <p><b>Metodología:</b> todas las métricas proceden de la API de Google PageSpeed Insights (datos de laboratorio de Lighthouse, móvil), conectada en Screaming Frog SEO Spider durante el rastreo de <code>digebis.com</code> (inicio 09/11/2026). De 407 páginas HTML internas con estado 200 se midieron 347; para 60 páginas se había agotado la cuota de la API. Una parte de las mediciones fue probablemente distorsionada por la protección anti-bots Imunify360. Google Search Console y Google Analytics 4 no estaban conectados; este informe no los necesita. Los datos de laboratorio pueden diferir de los datos de campo de usuarios reales.</p>
+    <p><a href="index.html">← Volver al resumen de informes</a></p>
+  </footer>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resumen de informes: suite de auditoría de digebis.com</title>
+<link rel="stylesheet" href="assets/report-style.css">
+</head>
+<body>
+
+  <header class="hero">
+    <div class="inner">
+      <div class="brandbar">
+        <img class="brand-logo" src="assets/thre3-by-tm.svg" alt="THRE3">
+      </div>
+      <nav class="report-nav" aria-label="Navegación de informes">
+        <a href="index.html" class="report-nav-link active" aria-current="page">Resumen</a>
+        <a href="seo-geo.html">SEO y GEO</a>
+        <a href="performance.html">Rendimiento</a>
+        <a href="accessibility.html">Accesibilidad</a>
+        <a href="content-keywords.html">Contenido y keywords</a>
+        <a href="security.html">Seguridad</a>
+        <a href="url-listen.html">Listas de URLs</a>
+      </nav>
+      <div class="kicker">Suite de auditoría</div>
+      <h1>digebis.com: resumen completo de la auditoría</h1>
+      <p class="lead">Cinco informes relacionados sobre SEO técnico y GEO, rendimiento según PageSpeed, accesibilidad, contenido y seguridad para Digebis, más un anexo de URLs. La base es un rastreo con Screaming Frog con PageSpeed Insights (parcial) y una prueba automatizada de accesibilidad.</p>
+      <div class="meta-row">
+        <span class="pill">Rastreador: <b>Screaming Frog SEO Spider</b></span>
+        <span class="pill">PageSpeed Insights: <b>parcial (347 de 407 páginas)</b></span>
+        <span class="pill">Accesibilidad: <b>axe-core (407 páginas)</b></span>
+        <span class="pill">Fecha: <b><time datetime="2026-11-10">10 de noviembre de 2026</time></b></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+
+    <section id="summary">
+      <h2><span class="num">01</span>Las cifras clave de un vistazo</h2>
+      <p class="section-sub">Una métrica por informe. Detalles y contexto en las tarjetas de más abajo.</p>
+      <div class="grid cols-3">
+        <div class="card kpi bad"><div class="value">27</div><div class="label">Errores 404 internos (SEO y GEO)</div></div>
+        <div class="card kpi bad"><div class="value">278 / 347</div><div class="label">Páginas medidas con LCP deficiente superior a 4 s (Rendimiento)</div></div>
+        <div class="card kpi bad"><div class="value">407 / 407</div><div class="label">Páginas con infracciones WCAG de nivel A (Accesibilidad)</div></div>
+        <div class="card kpi warn"><div class="value">304 / 407</div><div class="label">Meta descriptions de más de 155 caracteres (Contenido y keywords)</div></div>
+        <div class="card kpi bad"><div class="value">97,7&nbsp;%</div><div class="label">URLs internas sin cabecera HSTS (Seguridad)</div></div>
+        <div class="card kpi"><div class="value">Anexo</div><div class="label">Todos los grupos de URLs referenciados, enlazados uno a uno (Listas de URLs)</div></div>
+      </div>
+    </section>
+
+    <section id="datengrenzen">
+      <h2><span class="num">02</span>Límites de los datos de esta auditoría</h2>
+      <p class="section-sub">Estas limitaciones afectan a todos los informes y deben tenerse en cuenta al valorarlos.</p>
+      <div class="data-unavailable" role="note">
+        <div class="dnu-head">
+          <b>Base de datos limitada</b>
+          <span class="missing-api">Google Search Console</span>
+          <span class="missing-api">Google Analytics 4</span>
+          <span class="missing-api">Sistrix</span>
+          <span class="missing-api">Ahrefs</span>
+        </div>
+        <ul>
+          <li>La protección antibots Imunify360 del servidor bloqueó temporalmente la IP del rastreador. Consecuencia: 45 URLs internas sin respuesta (timeouts); se rastrearon 7.362 de las 8.541 URLs encontradas (86,2&nbsp;%).</li>
+          <li>La cuota de PageSpeed Insights se agotó: solo se midieron 347 de 407 páginas HTML. Es probable que parte de los 69 valores de LCP &quot;buenos&quot; procedan de la página de verificación antibots y no de la página real.</li>
+          <li>Google Search Console, Google Analytics 4, Sistrix y Ahrefs no estaban conectados. Por tanto, faltan clics reales, impresiones, sesiones, índice de visibilidad y datos de keywords y posiciones.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="prioritaeten">
+      <h2><span class="num">03</span>Las 5 prioridades principales de todos los informes</h2>
+      <p class="section-sub">Las medidas de mayor impacto, derivadas de los informes individuales.</p>
+      <div class="action"><h3>1. Corregir enlaces rotos y cadenas de redirecciones</h3><p>27 errores 404 internos, 8 URLs antiguas con www que redirigen con 301 a destinos 404, y enlaces a archivos de autor con 125 y 74 enlaces entrantes que terminan en 404. <a href="seo-geo.html">SEO y GEO</a></p></div>
+      <div class="action"><h3>2. Reducir el tiempo de carga de las páginas de producto</h3><p>278 de 347 páginas medidas con LCP deficiente; las páginas de producto presentan típicamente un LCP de 21 a 47 s y un CLS de 0,43 a 0,56. Los recursos que bloquean el renderizado afectan a 283 páginas. <a href="performance.html">Rendimiento</a></p></div>
+      <div class="action"><h3>3. Eliminar barreras de la plantilla en todo el sitio</h3><p>Campos de formulario sin etiqueta, enlaces sin texto reconocible y contraste insuficiente en las 407 páginas; imágenes sin texto alternativo en 216 páginas. <a href="accessibility.html">Accesibilidad</a></p></div>
+      <div class="action"><h3>4. Añadir cabeceras de seguridad</h3><p>Falta HSTS en 4.111 de 4.209 URLs internas, y CSP y X-Frame-Options en 4.109 cada una; además, contenido mixto en 5 páginas del blog. <a href="security.html">Seguridad</a></p></div>
+      <div class="action"><h3>5. Revisar meta descriptions y encabezados</h3><p>304 meta descriptions demasiado largas, 24 ausentes y 33 duplicadas; 280 páginas con H2 duplicados procedentes de encabezados de la plantilla. <a href="content-keywords.html">Contenido y keywords</a></p></div>
+    </section>
+
+    <section id="reports">
+      <h2><span class="num">04</span>Los informes</h2>
+      <p class="section-sub">Cada informe se puede leer de forma independiente y es accesible en todo momento desde la navegación superior.</p>
+      <div class="grid cols-2">
+        <a class="card report-card" href="seo-geo.html">
+          <h3><span class="icon-dot" style="background:var(--primary)"></span>SEO y GEO</h3>
+          <p>27 errores 404 internos, cadenas de redirecciones rotas, hosts duplicados, datos estructurados (advertencias en 364 páginas) y preparación para GEO, incluidos robots.txt y llms.txt.</p>
+          <span class="go">Abrir informe →</span>
+        </a>
+        <a class="card report-card" href="performance.html">
+          <h3><span class="icon-dot" style="background:var(--dev-blau)"></span>Rendimiento</h3>
+          <p>278 de 347 páginas medidas con LCP deficiente. Página de inicio con puntuación 37 y LCP de 39,3 s, además de potencial de ahorro en todo el sitio en JavaScript, imágenes y caché.</p>
+          <span class="go">Abrir informe →</span>
+        </a>
+        <a class="card report-card" href="accessibility.html">
+          <h3><span class="icon-dot" style="background:var(--secondary-dark)"></span>Accesibilidad</h3>
+          <p>407 de 407 páginas con infracciones WCAG de nivel A según axe-core: etiquetas ausentes, enlaces sin texto, contraste, áreas táctiles y estructura de landmarks, priorizadas por gravedad.</p>
+          <span class="go">Abrir informe →</span>
+        </a>
+        <a class="card report-card" href="content-keywords.html">
+          <h3><span class="icon-dot" style="background:var(--ai-yellow)"></span>Contenido y keywords</h3>
+          <p>304 de 407 meta descriptions demasiado largas, clústeres temáticos, señales de contenido duplicado y contenidos desactualizados. Faltan datos de keywords y tráfico, ya que GSC y GA4 no estaban conectados.</p>
+          <span class="go">Abrir informe →</span>
+        </a>
+        <a class="card report-card" href="security.html">
+          <h3><span class="icon-dot" style="background:var(--green)"></span>Seguridad</h3>
+          <p>97,7&nbsp;% de las URLs internas sin HSTS, faltan CSP y X-Frame-Options, contenido mixto a través del antiguo subdominio blog.digebis.com y 406 páginas con enlaces cross-origin inseguros.</p>
+          <span class="go">Abrir informe →</span>
+        </a>
+        <a class="card report-card" href="url-listen.html">
+          <h3><span class="icon-dot" style="background:var(--primary)"></span>Listas de URLs</h3>
+          <p>Anexo con todos los grupos de URLs mencionados en los informes (p. ej., errores 404, redirecciones, timeouts, meta descriptions ausentes), enlazados uno a uno.</p>
+          <span class="go">Abrir anexo →</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="methodik">
+      <h2><span class="num">05</span>Metodología</h2>
+      <p class="section-sub">Todos los informes se basan en el mismo rastreo y en las mismas fuentes de datos.</p>
+      <div class="card">
+        <p>Rastreo en modo Spider de <code>digebis.com</code> con Screaming Frog SEO Spider el 09/11/2026 (duración 03:30:24, renderizado de JavaScript activado). De las 8.541 URLs encontradas (4.209 internas, 4.332 externas) se rastrearon 7.362. Las 407 páginas HTML internas con estado 2xx constituyen la base del análisis on-page, de rendimiento y de accesibilidad. Se complementó con Google PageSpeed Insights (móvil, 347 páginas), axe-core (407 páginas) y una comprobación en vivo de robots.txt, llms.txt y las cabeceras HTTP el 10/11/2026.</p>
+        <p class="small-note">Nota: las pruebas automatizadas (PageSpeed Insights, axe-core) proporcionan datos de laboratorio o de muestreo y no sustituyen ni una auditoría manual completa ni una prueba de penetración.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="wrap">
+    <footer>
+      <p>Fecha: 10 de noviembre de 2026 · Rastreador: Screaming Frog SEO Spider · Fuentes de datos: Google PageSpeed Insights (parcial), axe-core.</p>
+    </footer>
+  </div>
+
+</body>
+</html>

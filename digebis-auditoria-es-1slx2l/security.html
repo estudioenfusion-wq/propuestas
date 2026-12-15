@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resumen de seguridad: digebis.com</title>
+<link rel="stylesheet" href="assets/report-style.css">
+</head>
+<body>
+
+  <header class="hero">
+    <div class="inner">
+      <div class="brandbar">
+        <img class="brand-logo" src="assets/thre3-by-tm.svg" alt="THRE3">
+      </div>
+      <nav class="report-nav" aria-label="Navegación del informe">
+        <a href="index.html">Resumen</a>
+        <a href="seo-geo.html">SEO y GEO</a>
+        <a href="performance.html">Rendimiento</a>
+        <a href="accessibility.html">Accesibilidad</a>
+        <a href="content-keywords.html">Contenido y keywords</a>
+        <a href="security.html" class="report-nav-link active" aria-current="page">Seguridad</a>
+        <a href="url-listen.html">Listas de URLs</a>
+      </nav>
+      <div class="kicker">Resumen de seguridad</div>
+      <h1>digebis.com: cabeceras de seguridad y seguridad del transporte</h1>
+      <p class="lead">Una revisión de las cabeceras de respuesta HTTP y de la seguridad del transporte de <code>digebis.com</code> (Digebis, WordPress y WooCommerce en un servidor LiteSpeed): qué cabeceras de seguridad modernas están configuradas, dónde faltan y dónde todavía se cargan contenidos inseguros.</p>
+      <div class="meta-row">
+        <span class="pill">Crawler: <b>Screaming Frog SEO Spider</b></span>
+        <span class="pill">Fuentes de datos: <b>Análisis de cabeceras del rastreo + comprobación de cabeceras en vivo</b></span>
+        <span class="pill">URLs internas analizadas: <b>4.209</b></span>
+        <span class="pill">Fecha: <b>10 de noviembre de 2026</b></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+
+  <section id="summary">
+    <h2><span class="num">01</span>Resumen ejecutivo</h2>
+    <p class="section-sub">El cifrado del transporte está implementado por completo: <b>100&nbsp;% HTTPS</b> en las 4.209 URLs internas. La mayor palanca está en las <b>cabeceras de respuesta de seguridad</b>: ninguna de las cinco cabeceras analizadas se envía, ni siquiera en la página de inicio. Como el servidor usa LiteSpeed, previsiblemente las cinco pueden añadirse con un único cambio de configuración (p.&nbsp;ej. en el <code>.htaccess</code>).</p>
+    <div class="grid cols-4">
+      <div class="card kpi good"><div class="value">100&nbsp;%</div><div class="label">HTTPS en las 4.209 URLs internas</div></div>
+      <div class="card kpi bad"><div class="value">97,7&nbsp;%</div><div class="label">URLs sin HSTS (4.111 de 4.209)</div></div>
+      <div class="card kpi warn"><div class="value">5</div><div class="label">Páginas del blog con contenido mixto a través de http://blog.digebis.com</div></div>
+      <div class="card kpi warn"><div class="value">406</div><div class="label">Páginas con enlaces <code>target="_blank"</code> sin <code>noopener</code></div></div>
+    </div>
+  </section>
+
+  <section id="positive">
+    <h2><span class="num">02</span>Aspectos positivos</h2>
+    <p class="section-sub">Antes de hablar de las carencias: la base es sólida.</p>
+    <ul class="checklist">
+      <li><span class="ic yes">✓</span><div><b>100&nbsp;% HTTPS:</b> las 4.209 URLs internas se sirven a través de HTTPS.</div></li>
+      <li><span class="ic yes">✓</span><div><b>Imunify360 activo como protección del servidor:</b> eficaz contra bots. Atención: durante la auditoría también se bloqueó temporalmente al crawler (45 URLs internas sin respuesta), por lo que la protección también puede frenar a crawlers legítimos de buscadores y de IA. Detalles en el <a href="seo-geo.html">informe de SEO y GEO</a>.</div></li>
+    </ul>
+  </section>
+
+  <section id="missing-headers">
+    <h2><span class="num">03</span>Cabeceras de respuesta de seguridad ausentes</h2>
+    <p class="section-sub">El hallazgo principal: faltan cinco cabeceras de seguridad modernas en prácticamente todo el dominio (base: 4.209 URLs internas).</p>
+    <div class="card">
+      <table>
+        <thead><tr><th>Cabecera</th><th>Ausente en (URLs)</th><th>Finalidad</th></tr></thead>
+        <tbody>
+          <tr><td><b>Strict-Transport-Security (HSTS)</b></td><td>4.111 (97,7&nbsp;%)</td><td>Obliga al navegador a usar HTTPS y evita ataques de degradación</td></tr>
+          <tr><td><b>Content-Security-Policy (CSP)</b></td><td>4.109</td><td>Define qué recursos pueden cargarse y reduce el riesgo de XSS</td></tr>
+          <tr><td><b>X-Frame-Options</b></td><td>4.109</td><td>Protege contra el clickjacking (inserción en iframes ajenos)</td></tr>
+          <tr><td><b>X-Content-Type-Options</b></td><td>4.108</td><td>Evita el MIME sniffing</td></tr>
+          <tr><td><b>Referrer-Policy (segura)</b></td><td>4.111</td><td>Limita qué información de la URL se transmite a sitios de terceros</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <h3 style="margin-top:0;">Representación gráfica</h3>
+      <div class="bar-list" role="img" aria-label="Gráfico de barras de cabeceras de seguridad ausentes en 4.209 URLs internas: HSTS falta en 4.111, Content-Security-Policy en 4.109, X-Frame-Options en 4.109, X-Content-Type-Options en 4.108, Referrer-Policy segura en 4.111.">
+        <div class="bar-item"><div class="bar-label"><span>Falta Strict-Transport-Security</span><b>4.111/4.209</b></div><div class="bar-track"><div class="bar-fill bad" style="width:97.7%"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>Falta Content-Security-Policy</span><b>4.109/4.209</b></div><div class="bar-track"><div class="bar-fill bad" style="width:97.6%"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>Falta X-Frame-Options</span><b>4.109/4.209</b></div><div class="bar-track"><div class="bar-fill bad" style="width:97.6%"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>Falta X-Content-Type-Options</span><b>4.108/4.209</b></div><div class="bar-track"><div class="bar-fill bad" style="width:97.6%"></div></div></div>
+        <div class="bar-item"><div class="bar-label"><span>Falta Referrer-Policy segura</span><b>4.111/4.209</b></div><div class="bar-track"><div class="bar-fill bad" style="width:97.7%"></div></div></div>
+      </div>
+      <p class="small-note">→ Las cinco cabeceras faltan en casi las mismas URLs (de 4.108 a 4.111; el número de URLs internas 2xx es de 4.111). La comprobación en vivo de la página de inicio del 10/11/2026 lo confirma: el servidor (LiteSpeed) no envía ninguna de las cinco cabeceras. Se trata de una única carencia de configuración a nivel de servidor, no de un problema página por página.</p>
+    </div>
+  </section>
+
+  <section id="content-type">
+    <h2><span class="num">04</span>Relaciones a tener en cuenta antes de la implementación</h2>
+    <p class="section-sub">Dos puntos observados que influyen en la introducción de las cabeceras.</p>
+    <div class="finding med">
+      <span class="badge med">Observación</span><span class="badge low">Cabeceras en vivo de la página de inicio</span>
+      <h3>El endpoint XML-RPC se anuncia públicamente (x-pingback)</h3>
+      <p>La página de inicio envía la cabecera <code>x-pingback</code> con una referencia a <code>xmlrpc.php</code>. Así, el endpoint XML-RPC de WordPress es visible públicamente. Si XML-RPC no se usa activamente (p.&nbsp;ej. por apps o Jetpack), debería desactivarse y eliminarse la cabecera.</p>
+    </div>
+    <div class="finding med">
+      <span class="badge med">Dependencia</span>
+      <h3>Comprobar la coherencia del Content-Type antes de <code>nosniff</code></h3>
+      <p>Con <code>X-Content-Type-Options: nosniff</code>, los navegadores bloquean los archivos cuyo tipo MIME servido no coincide. En esta auditoría no se realizó un análisis de Content-Types incorrectos (Bad Content Type). Por ello, antes de activar <code>nosniff</code> deberían comprobarse por muestreo los archivos JS, CSS y de fuentes del tema (Avada) y de los plugins para verificar que tienen cabeceras Content-Type correctas.</p>
+    </div>
+  </section>
+
+  <section id="cross-origin">
+    <h2><span class="num">05</span>Otros hallazgos</h2>
+    <p class="section-sub">Contenido mixto, enlaces cross-origin inseguros y enlaces internos nofollow.</p>
+
+    <div class="finding high">
+      <span class="badge high">Contenido mixto</span><span class="badge low">5 páginas</span>
+      <h3>5 páginas del blog cargan imágenes a través del antiguo subdominio http://blog.digebis.com</h3>
+      <p>Estas imágenes se solicitan sin cifrar. Los navegadores bloquean o marcan este tipo de contenido, y en una página el origen ya no está accesible. Lista completa: <a href="url-listen.html#url-mixed">5 páginas con contenido mixto</a>.</p>
+      <ul class="url-list">
+        <li><a class="url-link" href="https://digebis.com/blog/reverdecer-balcones-y-ventanas/" target="_blank" rel="noopener noreferrer">/blog/reverdecer-balcones-y-ventanas/</a> (7 imágenes, el origen responde con 301)</li>
+        <li><a class="url-link" href="https://digebis.com/blog/fundas-muebles-jardin-otono-invierno/" target="_blank" rel="noopener noreferrer">/blog/fundas-muebles-jardin-otono-invierno/</a> (4 imágenes, Connection Refused, es decir, rotas)</li>
+        <li><a class="url-link" href="https://digebis.com/blog/patrocinador-espiritu-de-superacion/" target="_blank" rel="noopener noreferrer">/blog/patrocinador-espiritu-de-superacion/</a> (1 imagen)</li>
+        <li><a class="url-link" href="https://digebis.com/blog/laminas-drenantes-para-jardin/" target="_blank" rel="noopener noreferrer">/blog/laminas-drenantes-para-jardin/</a> (3 imágenes)</li>
+        <li><a class="url-link" href="https://digebis.com/blog/por-que-caen-los-arboles-con-el-viento-o-la-lluvia/" target="_blank" rel="noopener noreferrer">/blog/por-que-caen-los-arboles-con-el-viento-o-la-lluvia/</a> (3 imágenes)</li>
+      </ul>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3 style="margin-top:0;">Enlaces cross-origin inseguros</h3>
+        <p>406 páginas contienen enlaces con <code>target="_blank"</code> sin <code>rel="noopener"</code>. Como afecta prácticamente a todas las páginas, es muy probable que estos enlaces estén en la plantilla del tema (cabecera, pie de página o iconos sociales) y puedan corregirse de forma centralizada.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;">Enlaces internos nofollow</h3>
+        <p>Las 407 páginas HTML contienen enlaces internos con <code>rel="nofollow"</code>. No es un tema de seguridad en sentido estricto, pero debería revisarse, ya que un <code>nofollow</code> involuntario perjudica la distribución interna de autoridad.</p>
+        <p class="small-note">Valoración SEO en el <a href="seo-geo.html">informe de SEO y GEO</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="actions">
+    <h2><span class="num">06</span>Medidas priorizadas</h2>
+    <p class="section-sub">Ordenadas por impacto y esfuerzo, empezando por el cambio que protege todo el dominio en un solo paso.</p>
+    <div class="top10">
+
+      <div class="action">
+        <div class="rank">1</div>
+        <div>
+          <h3>Añadir las cabeceras de seguridad a nivel de servidor en el .htaccess (LiteSpeed)</h3>
+          <p>Un único cambio cubre las aproximadamente 4.100 URLs afectadas. LiteSpeed lee directivas <code>.htaccess</code> compatibles con Apache. Punto de partida (valores orientativos, probar en un entorno de staging antes de publicar):</p>
+<pre><code>&lt;IfModule mod_headers.c&gt;
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Content-Security-Policy-Report-Only "default-src 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+&lt;/IfModule&gt;</code></pre>
+          <p>Probar HSTS primero con un <code>max-age</code> corto (p.&nbsp;ej. 300) y solo después aumentarlo a un año. Establecer <code>includeSubDomains</code> solo si todos los subdominios admiten HTTPS (el antiguo subdominio <code>blog.digebis.com</code> se solicita actualmente por http).</p>
+          <div class="tag-row"><span class="badge high">Alto impacto</span><span class="badge low">Esfuerzo bajo</span></div>
+        </div>
+      </div>
+
+      <div class="action">
+        <div class="rank">2</div>
+        <div>
+          <h3>Introducir la CSP de forma gradual: primero Report-Only, después obligatoria</h3>
+          <p>WooCommerce, Avada/Fusion Builder y los scripts de terceros integrados cargan recursos desde muchas fuentes. Por eso, primero conviene establecer <code>Content-Security-Policy-Report-Only</code>, recopilar las infracciones en la consola del navegador o mediante un endpoint de informes, añadir las fuentes permitidas y solo después pasar a la cabecera obligatoria:</p>
+<pre><code>Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; frame-ancestors 'self'"</code></pre>
+          <p><code>frame-ancestors 'self'</code> es el sucesor moderno de <code>X-Frame-Options: SAMEORIGIN</code>. Configurar ambas en paralelo no supone ningún problema y da cobertura a navegadores antiguos.</p>
+          <div class="tag-row"><span class="badge high">Alto impacto</span><span class="badge med">Esfuerzo medio</span></div>
+        </div>
+      </div>
+
+      <div class="action">
+        <div class="rank">3</div>
+        <div>
+          <h3>Corregir el contenido mixto en las 5 páginas del blog</h3>
+          <p>Incorporar las imágenes de <code>http://blog.digebis.com</code> a la biblioteca de medios o reescribirlas a <code>https://digebis.com</code> (p.&nbsp;ej. mediante buscar y reemplazar en la base de datos). Lista: <a href="url-listen.html#url-mixed">5 páginas con contenido mixto</a>.</p>
+          <div class="tag-row"><span class="badge med">Prioridad media</span><span class="badge low">Esfuerzo bajo</span></div>
+        </div>
+      </div>
+
+      <div class="action">
+        <div class="rank">4</div>
+        <div>
+          <h3>Desactivar XML-RPC si no se necesita</h3>
+          <p>Elimina el endpoint anunciado públicamente (<code>x-pingback</code>). Ejemplo para el <code>.htaccess</code>:</p>
+<pre><code>&lt;Files xmlrpc.php&gt;
+  Require all denied
+&lt;/Files&gt;</code></pre>
+          <div class="tag-row"><span class="badge low">Esfuerzo bajo</span></div>
+        </div>
+      </div>
+
+      <div class="action">
+        <div class="rank">5</div>
+        <div>
+          <h3>Añadir <code>rel="noopener"</code> en la plantilla del tema y revisar los enlaces internos nofollow</h3>
+          <p>Afecta a 406 páginas (noopener) y a las 407 páginas HTML (enlaces internos nofollow); previsiblemente ambos problemas pueden resolverse de forma centralizada en la plantilla.</p>
+          <div class="tag-row"><span class="badge low">Esfuerzo bajo</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p><b>Metodología:</b> análisis automatizado de las cabeceras de respuesta de <code>digebis.com</code> con Screaming Frog SEO Spider sobre 4.209 URLs internas (rastreo del 09/11/2026), además de una comprobación en vivo de las cabeceras de la página de inicio el 10/11/2026. Se analizaron el uso de HTTPS, el contenido mixto, las cabeceras Strict-Transport-Security, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options y Referrer-Policy, así como los enlaces cross-origin inseguros. Debido a la protección antibots de Imunify360, 45 URLs internas quedaron sin respuesta. <b>Se trata de una revisión de cabeceras y configuración, no de una prueba de penetración completa ni de un escaneo de vulnerabilidades.</b></p>
+    <p><a href="index.html">← Volver al resumen de informes</a></p>
+  </footer>
+
+  </div>
+</body>
+</html>

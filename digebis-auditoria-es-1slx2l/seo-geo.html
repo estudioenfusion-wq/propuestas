@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO y GEO: informe de auditoría de digebis.com</title>
+<link rel="stylesheet" href="assets/report-style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="inner">
+    <div class="brandbar">
+      <img class="brand-logo" src="assets/thre3-by-tm.svg" alt="THRE3">
+    </div>
+    <nav class="report-nav" aria-label="Navegación del informe">
+      <a href="index.html">Resumen</a>
+      <a href="seo-geo.html" class="report-nav-link active" aria-current="page">SEO y GEO</a>
+      <a href="performance.html">Rendimiento</a>
+      <a href="accessibility.html">Accesibilidad</a>
+      <a href="content-keywords.html">Contenido y keywords</a>
+      <a href="security.html">Seguridad</a>
+      <a href="url-listen.html">Listas de URLs</a>
+    </nav>
+    <div class="kicker">SEO técnico y Generative Engine Optimization</div>
+    <h1>SEO y GEO</h1>
+    <p class="lead">Rastreo en modo Spider de <code>digebis.com</code> con renderizado de JavaScript, complementado con una comprobación en vivo de robots.txt y llms.txt. El foco está en los enlaces rotos, las redirecciones, los duplicados de canonical y de host, los datos estructurados y la legibilidad para buscadores y sistemas de respuesta basados en IA (GEO).</p>
+    <div class="meta-row">
+      <span class="pill">Rastreador: <b>Screaming Frog SEO Spider</b></span>
+      <span class="pill">Fuentes de datos: <b>rastreo de Screaming Frog, comprobación en vivo de robots.txt / llms.txt</b></span>
+      <span class="pill">Fecha: <b>10 de noviembre de 2026</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section id="summary">
+    <h2><span class="num">01</span>Resumen ejecutivo</h2>
+    <div class="finding high" role="note">
+      <span class="badge high">Importante para la calidad del rastreo</span>
+      <h3>El rastreo se vio afectado por la protección antibots Imunify360</h3>
+      <p>El servidor de digebis.com utiliza Imunify360 (robots.txt contiene <code>Disallow: /imunify-bot-check</code>). Durante el rastreo, la IP del rastreador quedó bloqueada temporalmente. Consecuencia: <a href="url-listen.html#url-noresponse">45 URLs internas sin respuesta</a> (timeouts), que conviene revisar manualmente. La misma protección puede ralentizar también a rastreadores legítimos de buscadores y de IA.</p>
+    </div>
+    <p class="section-sub">La base técnica de Digebis es sólida (JSON-LD en las 407 páginas HTML, rastreadores de IA permitidos, llms.txt disponible), pero se ve frenada por <b>27 URLs internas rotas (404)</b>, cadenas de redirección defectuosas tras el cambio a www, hosts duplicados y una fuerte dependencia de JavaScript (398 páginas solo muestran contenido tras ejecutar JS).</p>
+
+    <div class="grid cols-4">
+      <div class="card kpi"><div class="value">8.541</div><div class="label">URLs encontradas en total (7.362 rastreadas, 86,2&nbsp;%)</div></div>
+      <div class="card kpi bad"><div class="value">27</div><div class="label"><a href="url-listen.html#url-4xx">Errores 4xx internos (todos 404)</a></div></div>
+      <div class="card kpi warn"><div class="value">19</div><div class="label"><a href="url-listen.html#url-3xx">Redirecciones internas (3xx)</a></div></div>
+      <div class="card kpi bad"><div class="value">45</div><div class="label"><a href="url-listen.html#url-noresponse">URLs internas sin respuesta</a> (probablemente por la protección antibots)</div></div>
+    </div>
+    <div class="data-unavailable" role="note" style="margin-top:20px;">
+      <div class="dnu-head">
+        <b>Sin datos disponibles</b>
+        <span class="missing-api">Sistrix</span>
+      </div>
+      <p>El índice de visibilidad de Sistrix y el número de keywords orgánicas y de pago no se consultaron para esta auditoría. Con Sistrix, aquí aparecería una valoración independiente de la visibilidad orgánica de digebis.com.</p>
+      <p class="small-note">Esta sección se completará automáticamente en la próxima auditoría en cuanto la fuente de datos esté conectada.</p>
+    </div>
+  </section>
+
+  <section id="health">
+    <h2><span class="num">02</span>Estado del sitio web de un vistazo</h2>
+    <p class="section-sub">Base: 4.209 URLs internas (de 8.541 URLs encontradas, de las cuales 4.332 son externas).</p>
+    <div class="card">
+      <div class="donut-row">
+        <div class="donut" role="img" aria-label="Gráfico de anillo: 96,58 % de las URLs internas indexables (4.065 URLs), 3,42 % no indexables (144 URLs)"
+             style="background:conic-gradient(var(--green) 0 96.58%, var(--primary) 96.58% 100%);"></div>
+        <div class="legend">
+          <div><span class="dot" style="background:var(--green)"></span><b>4.065 (96,58&nbsp;%)</b> Internas indexables</div>
+          <div><span class="dot" style="background:var(--primary)"></span><b>144 (3,42&nbsp;%)</b> Internas no indexables</div>
+        </div>
+      </div>
+      <table style="margin-top:22px;">
+        <caption>URLs internas por código de estado</caption>
+        <thead><tr><th>Estado</th><th>URLs</th><th>Proporción (internas)</th></tr></thead>
+        <tbody>
+          <tr><td>2xx (OK)</td><td>4.111</td><td>97,67&nbsp;%</td></tr>
+          <tr><td>3xx (redirección)</td><td><a href="url-listen.html#url-3xx">19</a></td><td>0,45&nbsp;%</td></tr>
+          <tr><td>4xx (error)</td><td><a href="url-listen.html#url-4xx">27</a></td><td>0,64&nbsp;%</td></tr>
+          <tr><td>Sin respuesta</td><td><a href="url-listen.html#url-noresponse">45</a></td><td>1,07&nbsp;%</td></tr>
+          <tr><td>Bloqueadas por robots.txt</td><td>7</td><td>0,17&nbsp;%</td></tr>
+          <tr><td><i>Total</i></td><td><i>4.209</i></td><td><i>100&nbsp;%</i></td></tr>
+        </tbody>
+      </table>
+      <p class="small-note">Páginas HTML internas: 453, de ellas 407 con estado 2xx (base del análisis on-page y de datos estructurados). Profundidad de clic de las 407 páginas: profundidad 0: 1, profundidad 1: 62, profundidad 2: 245, profundidad 3: 78, profundidad 4: 19, profundidad 5: 2. Tiempos de respuesta: 3.077 URLs internas (74,0&nbsp;%) por debajo de 1 segundo, 29 por encima de 4 segundos (detalles en el <a href="performance.html">informe de rendimiento</a>).</p>
+    </div>
+
+    <div class="grid cols-2" style="margin-top:20px;">
+      <div class="card">
+        <h3 style="margin-top:0;">Titles y meta descriptions</h3>
+        <ul class="tight">
+          <li>Title igual al H1: 326 páginas (80,1&nbsp;%)</li>
+          <li>Title de menos de 30 caracteres: 42, de más de 60 caracteres: 27</li>
+          <li><a href="url-listen.html#url-meta-missing">Meta description ausente: 24 páginas</a>, duplicada: 33</li>
+          <li>Meta description de más de 155 caracteres: 304 (74,7&nbsp;%)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;">Encabezados y control de indexación</h3>
+        <ul class="tight">
+          <li>H1 ausente: 1 (<a class="url-link" href="https://digebis.com/productos/" target="_blank" rel="noopener noreferrer"><code>/productos/</code></a>), varios H1: 2, H1 de más de 70 caracteres: 14</li>
+          <li>H2 duplicado: 280, H2 no secuencial: 156</li>
+          <li>Noindex: 27 URLs, directiva nofollow: 21 URLs (entre otras, páginas de categoría paginadas <code>/page/2/</code>)</li>
+          <li>Canonical ausente: 51 (de 458 archivos HTML y PDF)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="redirects">
+    <h2><span class="num">03</span>Hallazgos de redirecciones y canonicals</h2>
+
+    <h3 style="margin:0 0 10px;">Impacto según Google Search Console</h3>
+    <div class="data-unavailable" role="note">
+      <div class="dnu-head">
+        <b>Sin datos disponibles</b>
+        <span class="missing-api">Google Search Console</span>
+      </div>
+      <p>Este análisis requiere conectar Google Search Console en Screaming Frog. Con ello se mostraría aquí cuántos clics e impresiones reales llegan a URLs no indexables (404, redirecciones, páginas canonicalizadas), es decir, la prueba concreta de que los errores técnicos cuestan visibilidad.</p>
+      <p class="small-note">Esta sección se completará automáticamente en el próximo rastreo en cuanto la API esté conectada.</p>
+    </div>
+
+    <h3 style="margin:32px 0 10px;">Causas de los errores y redirecciones</h3>
+    <div class="findings">
+      <div class="finding high">
+        <span class="badge high">Impacto alto</span>
+        <h3>27 enlaces internos llevan a páginas 404</h3>
+        <p>Las más enlazadas internamente: <a class="url-link" href="https://digebis.com/cojin-de-riego-treebed-400/" target="_blank" rel="noopener noreferrer"><code>/cojin-de-riego-treebed-400/</code></a> (7 inlinks), <a class="url-link" href="https://digebis.com/jardines-verticales/" target="_blank" rel="noopener noreferrer"><code>/jardines-verticales/</code></a> (3), <a class="url-link" href="https://digebis.com/minigarden-vertical-set-9-plantas-negro/" target="_blank" rel="noopener noreferrer"><code>/minigarden-vertical-set-9-plantas-negro/</code></a> (2), <a class="url-link" href="https://digebis.com/medidor-de-humedad-para-plantas-sus-tee/" target="_blank" rel="noopener noreferrer"><code>/medidor-de-humedad-para-plantas-sus-tee/</code></a> (2), <a class="url-link" href="https://digebis.com/soporte-de-jardineras-ajustable-bloom/" target="_blank" rel="noopener noreferrer"><code>/soporte-de-jardineras-ajustable-bloom/</code></a> (2), <a class="url-link" href="https://digebis.com/luminarias-de-leds-wall-spot/" target="_blank" rel="noopener noreferrer"><code>/luminarias-de-leds-wall-spot/</code></a> (2) y <a class="url-link" href="https://digebis.com/borduras-de-madera-tecnica-composite-easy-way/" target="_blank" rel="noopener noreferrer"><code>/borduras-de-madera-tecnica-composite-easy-way/</code></a> (2). Además, 1 URL con parámetros GA/UTM está enlazada internamente y devuelve 404.</p>
+        <div class="evidence">Solución: redirigir los enlaces a productos sucesores o a categorías adecuadas y redirigir con 301 los productos eliminados. <a href="url-listen.html#url-4xx">Ver las 27 URLs →</a></div>
+      </div>
+
+      <div class="finding high">
+        <span class="badge high">Impacto alto</span><span class="badge low">En todo el sitio</span>
+        <h3>Los enlaces al archivo de autor redirigen a páginas 404 en todo el sitio</h3>
+        <p><code>/blog/author/wladmin/</code> (125 inlinks) y <code>/blog/author/digebis/</code> (74 inlinks) redirigen a <code>/author/...</code>, que devuelve 404. Además, 8 URLs antiguas con www redirigen con 301 a destinos sin www que devuelven 404 (p.&nbsp;ej. <a class="url-link" href="https://www.digebis.com/fuentes-de-acero-inoxidable/" target="_blank" rel="noopener noreferrer"><code>www.digebis.com/fuentes-de-acero-inoxidable/</code></a>). 2 enlaces contienen comillas tipográficas en el <code>href</code> y, a través de cadenas 301, también terminan en un 404.</p>
+        <div class="evidence">Solución: eliminar los enlaces de autor de la plantilla del blog o apuntarlos a una página que funcione, corregir los destinos de redirección de las antiguas URLs con www y depurar los valores <code>href</code> erróneos. <a href="url-listen.html#url-3xx">Ver las 19 redirecciones →</a></div>
+      </div>
+
+      <div class="finding med">
+        <span class="badge med">Impacto medio</span>
+        <h3>Hosts y textos legales duplicados</h3>
+        <p>8 variantes con www devuelven 200 en lugar de 301 y solo remiten a la versión sin www mediante canonical, entre otras <a class="url-link" href="https://www.digebis.com/contacto/" target="_blank" rel="noopener noreferrer"><code>www.digebis.com/contacto/</code></a> y <a class="url-link" href="https://www.digebis.com/compostador-bokashi/" target="_blank" rel="noopener noreferrer"><code>www.digebis.com/compostador-bokashi/</code></a>. Los textos legales <code>/aviso-legal</code>, <code>/politica-de-cookies</code> y <code>/politica-de-privacidad</code> existen con y sin barra final; la variante sin barra está enlazada en las 407 páginas.</p>
+        <div class="evidence">Solución: redirigir por completo el host www con 301 a la versión sin www y enlazar en el pie de página la variante con barra. <a href="url-listen.html#url-canonical">Ver todos los duplicados con www →</a></div>
+      </div>
+
+      <div class="finding med">
+        <span class="badge med">Impacto medio</span>
+        <h3>3 canonicals apuntan a destinos no indexables</h3>
+        <p><a class="url-link" href="https://digebis.com/mi-cuenta/lost-password/" target="_blank" rel="noopener noreferrer"><code>/mi-cuenta/lost-password/</code></a> remite a <code>/mi-cuenta/</code> (noindex), <a class="url-link" href="https://digebis.com/soportes-para-macetas-y-barandillas-para-ventanas/vasosicuro/" target="_blank" rel="noopener noreferrer"><code>/soportes-para-macetas-y-barandillas-para-ventanas/vasosicuro/</code></a> a <code>/vasosicuro/</code> (301) y <a class="url-link" href="https://digebis.com/soportes-para-macetas-y-barandillas-para-ventanas/serpentello/" target="_blank" rel="noopener noreferrer"><code>/soportes-para-macetas-y-barandillas-para-ventanas/serpentello/</code></a> a <code>/serpentello/</code>. En total, 21 páginas están canonicalizadas a otra URL.</p>
+        <div class="evidence">Solución: apuntar los canonicals al destino final indexable. <a href="url-listen.html#url-canonical">Ver todos los hallazgos de canonical →</a></div>
+      </div>
+
+      <div class="finding med">
+        <span class="badge med">Impacto medio</span>
+        <h3>Paginación con noindex, nofollow</h3>
+        <p>38 páginas usan paginación; 21 URLs paginadas no son indexables, 2 URLs de paginación no devuelven 200 y hay 3 errores de secuencia. «noindex, nofollow» en <code>/page/2/</code> impide que los buscadores lleguen a los productos de las páginas siguientes a través de estos enlaces.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="orphans">
+    <h2><span class="num">04</span>Páginas huérfanas</h2>
+    <div class="card">
+      <p style="color:#555;margin-top:0;">El informe de páginas huérfanas no arrojó datos en este rastreo: no se detectaron páginas huérfanas o la comparación con el sitemap no dio resultados.</p>
+      <p class="small-note" style="margin-bottom:0;">Limitación: como 45 URLs internas no respondieron debido a la protección antibots Imunify360, este resultado no es del todo fiable. Se recomienda un nuevo rastreo con la IP del rastreador desbloqueada.</p>
+    </div>
+    <div class="card" style="margin-top:20px;">
+      <h3 style="margin-top:0;">Dependencia de JavaScript del enlazado interno</h3>
+      <ul class="tight" style="color:#555;">
+        <li>406 páginas contienen enlaces solo en el HTML renderizado.</li>
+        <li>398 páginas muestran contenido solo tras ejecutar JavaScript.</li>
+        <li>407 páginas con recursos bloqueados; enlaces internos nofollow y enlaces sin texto de anclaje en las 407 páginas.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="structured-data">
+    <h2><span class="num">05</span>Datos estructurados y errores</h2>
+    <p class="section-sub">Base: 407 páginas HTML con estado 2xx.</p>
+    <div class="grid cols-2">
+      <div class="card">
+        <h3 style="margin-top:0;">Cobertura</h3>
+        <p style="color:#555;"><b>JSON-LD en las 407 páginas</b>, microdatos en 2, función de resultados enriquecidos detectada en 407.</p>
+        <p style="color:#555;margin-bottom:0;"><span class="badge good">Positivo</span> Sin errores de validación. Advertencias en 364 páginas (89,4&nbsp;%).</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;">Advertencias por tipo</h3>
+        <table>
+          <thead><tr><th>Advertencia</th><th>URLs</th></tr></thead>
+          <tbody>
+            <tr><td>LocalBusiness sin geo, priceRange, openingHoursSpecification</td><td>364 cada una</td></tr>
+            <tr><td>PostalAddress sin addressCountry</td><td>364</td></tr>
+            <tr><td>Product sin aggregateRating ni review</td><td>244 cada una</td></tr>
+            <tr><td>Offer sin itemCondition</td><td>244</td></tr>
+            <tr><td>Product sin GTIN/ISBN</td><td>237</td></tr>
+            <tr><td>OfferShippingDetails/DefinedRegion: demasiados datos</td><td>155 cada una</td></tr>
+            <tr><td>VideoObject sin interactionStatistic</td><td>2</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="geo">
+    <h2><span class="num">06</span>Checklist GEO (Generative Engine Optimization)</h2>
+    <p class="section-sub">¿Con qué facilidad pueden los sistemas de respuesta basados en IA (Google AI Overviews, ChatGPT, Perplexity, Gemini) rastrear, entender y citar digebis.com? Comprobación en vivo del 10 de noviembre de 2026.</p>
+
+    <ul class="checklist">
+      <li><span class="ic yes">✓</span><div><b>robots.txt permite los rastreadores de IA</b> (GPTBot, ClaudeBot, PerplexityBot, etc.); solo están bloqueados <code>/wp-admin/</code>, las carpetas de logs y subidas de WooCommerce y <code>/imunify-bot-check</code>. Referencia al sitemap presente.</div></li>
+      <li><span class="ic yes">✓</span><div><b>llms.txt disponible</b> (200, aprox. 256 KB, generado por All in One SEO Pro v5.0.4, modificado por última vez el 09/11/2026).</div></li>
+      <li><span class="ic yes">✓</span><div><b>Schema.org/JSON-LD en las 407 páginas HTML</b>.</div></li>
+      <li><span class="ic warn">!</span><div><b>Datos de LocalBusiness/Organization incompletos</b>: sin geo, horarios de apertura ni addressCountry.</div></li>
+      <li><span class="ic warn">!</span><div><b>Advertencias de datos estructurados en 364 páginas</b>, sin errores (ver sección 05). Schema Product sin valoraciones en 244 páginas.</div></li>
+      <li><span class="ic no">✗</span><div><b>La protección antibots frena a los rastreadores</b>: Imunify360 bloqueó el rastreador en esta auditoría y puede ralentizar también a rastreadores legítimos de buscadores y de IA.</div></li>
+      <li><span class="ic no">✗</span><div><b>Contenido solo tras ejecutar JavaScript</b> en 398 páginas; muchos rastreadores de IA no ejecutan JavaScript.</div></li>
+    </ul>
+
+    <div class="card" id="sistrix" style="margin-top:20px;">
+      <h3 style="margin-top:0;">Índice de visibilidad de Sistrix</h3>
+      <div class="data-unavailable" role="note">
+        <div class="dnu-head">
+          <b>Sin datos disponibles</b>
+          <span class="missing-api">Sistrix</span>
+        </div>
+        <p>Sin la consulta a Sistrix faltan el índice de visibilidad y el número de keywords SEO y SEM posicionadas como confirmación independiente de la visibilidad orgánica.</p>
+        <p class="small-note">Esta sección se completará automáticamente en cuanto la fuente de datos esté conectada.</p>
+      </div>
+    </div>
+
+    <div class="card" id="seiten-sichtbarkeit" style="margin-top:20px;">
+      <h3 style="margin-top:0;">Visibilidad por página</h3>
+      <div class="data-unavailable" role="note">
+        <div class="dnu-head">
+          <b>Sin datos disponibles</b>
+          <span class="missing-api">Ahrefs</span>
+        </div>
+        <p>Ahrefs no estaba activado en este rastreo. Con él se mostraría aquí qué páginas concretas aportan tráfico orgánico y keywords, y qué tipos de página (productos, categorías, blog) carecen de visibilidad.</p>
+        <p class="small-note">Esta sección se completará automáticamente en el próximo rastreo en cuanto la API esté conectada.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="top10">
+    <h2><span class="num">07</span>Top 10 de medidas prioritarias</h2>
+    <p class="section-sub">Ordenadas según su impacto en relación con el esfuerzo.</p>
+    <div class="top10">
+
+      <div class="action"><div class="rank">1</div><div>
+        <h3>Desbloquear la IP del rastreador en la protección antibots Imunify360 e iniciar un nuevo rastreo</h3>
+        <p>Revisar manualmente las <a href="url-listen.html#url-noresponse">45 URLs sin respuesta</a> y asegurarse de que Googlebot, Bingbot y los rastreadores de IA no se ralentizan.</p>
+        <div class="tag-row"><span class="badge high">Impacto alto</span><span class="badge low">Esfuerzo bajo</span><span class="badge geo">GEO</span></div>
+      </div></div>
+
+      <div class="action"><div class="rank">2</div><div>
+        <h3>Corregir los 27 enlaces internos rotos</h3>
+        <p>Empezando por <a class="url-link" href="https://digebis.com/cojin-de-riego-treebed-400/" target="_blank" rel="noopener noreferrer"><code>/cojin-de-riego-treebed-400/</code></a> (7 inlinks). <a href="url-listen.html#url-4xx">Ver las 27 →</a></p>
+        <div class="tag-row"><span class="badge high">Impacto alto</span><span class="badge low">Esfuerzo bajo</span></div>
+      </div></div>
+
+      <div class="action"><div class="rank">3</div><div>
+        <h3>Reparar los enlaces al archivo de autor</h3>
+        <p><code>/blog/author/wladmin/</code> (125 inlinks) y <code>/blog/author/digebis/</code> (74 inlinks) terminan en 404. Eliminar o corregir los enlaces en la plantilla del blog.</p>
+        <div class="tag-row"><span class="badge high">Impacto alto</span><span class="badge low">Esfuerzo bajo</span></div>
+      </div></div>
+
+      <div class="action"><div class="rank">4</div><div>
+        <h3>Redirigir por completo el host www con 301 a la versión sin www</h3>
+        <p>Depurar 8 duplicados con www con estado 200 y 8 redirecciones antiguas con www a destinos 404. <a href="url-listen.html#url-canonical">Ver lista →</a></p>
+        <div class="tag-row"><span class="badge high">Impacto alto</span><span class="badge low">Esfuerzo bajo</span></div>
+      </div></div>
+
+      <div class="action"><div class="rank">5</div><div>
+        <h3>Unificar los enlaces del pie de página a los textos legales</h3>
+        <p>Enlazar <code>/aviso-legal</code>, <code>/politica-de-cookies</code> y <code>/politica-de-privacidad</code> en todo el sitio con la variante con barra; redirigir con 301 la variante sin barra.</p>
+        <div class="tag-row"><span class="badge med">Impacto medio</span><span class="badge low">Esfuerzo bajo</span></div>
+      </div></div>
+
+      <div class="action"><div class="rank">6</div><div>
+        <h3>Servir contenidos y enlaces desde el servidor</h3>
+        <p>398 páginas muestran contenido y 406 páginas muestran enlaces solo tras ejecutar JavaScript. El renderizado en servidor de los contenidos principales mejora la rastreabilidad para rastreadores de buscadores y de IA. Tiempos de carga en el <a href="performance.html">informe de rendimiento</a>.</p>
+        <div class="tag-row"><span class="badge high">Impacto alto</span><span class="badge med">Esfuerzo medio</span><span class="badge geo">GEO</span></div>
+      </div></div>
+
+      <div class="action"><div class="rank">7</div><div>
+        <h3>Completar el schema LocalBusiness</h3>
+        <p>Añadir geo, priceRange, openingHoursSpecification y addressCountry (advertencias en 364 páginas).</p>
+        <div class="tag-row"><span class="badge med">Impacto medio</span><span class="badge low">Esfuerzo bajo</span><span class="badge geo">GEO</span></div>
+      </div></div>
+
+      <div class="action"><div class="rank">8</div><div>
+        <h3>Enriquecer el schema Product</h3>
+        <p>Añadir itemCondition (244 páginas), GTIN (237) y, donde existan, valoraciones (244); depurar los datos de envío sobrantes (155).</p>
+        <div class="tag-row"><span class="badge med">Impacto medio</span><span class="badge med">Esfuerzo medio</span></div>
+      </div></div>
+
+      <div class="action"><div class="rank">9</div><div>
+        <h3>Corregir canonicals y meta descriptions</h3>
+        <p>Corregir 3 canonicals que apuntan a destinos no indexables, añadir las <a href="url-listen.html#url-meta-missing">24 meta descriptions ausentes</a> y revisar las 33 duplicadas. Detalles de contenido en el <a href="content-keywords.html">informe de contenido y keywords</a>.</p>
+        <div class="tag-row"><span class="badge med">Impacto medio</span><span class="badge low">Esfuerzo bajo</span></div>
+      </div></div>
+
+      <div class="action"><div class="rank">10</div><div>
+        <h3>Eliminar el contenido mixto del antiguo subdominio del blog</h3>
+        <p><a href="url-listen.html#url-mixed">5 páginas del blog</a> cargan imágenes a través de <code>http://blog.digebis.com</code>. Migrar las imágenes al dominio principal. Detalles en el <a href="security.html">informe de seguridad</a>; accesibilidad en el <a href="accessibility.html">informe de accesibilidad</a>.</p>
+        <div class="tag-row"><span class="badge med">Impacto medio</span><span class="badge low">Esfuerzo bajo</span></div>
+      </div></div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p><b>Metodología:</b> rastreo en modo Spider de <code>digebis.com</code> con Screaming Frog SEO Spider (inicio 09/11/2026, 16:18, duración 03:30:24, renderizado de JavaScript activo) y comprobación en vivo de robots.txt y llms.txt el 10/11/2026. De 8.541 URLs encontradas se rastrearon 7.362 (86,2&nbsp;%). El rastreo se vio afectado por la protección antibots Imunify360. Google Search Console, Sistrix y Ahrefs no estaban conectados.</p>
+    <p><a href="index.html">← Volver al resumen del informe</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
