@@ -593,6 +593,7 @@ p.fiscal{font-size:14px;color:var(--muted);margin:28px 0 0}
 <div class="calc" style="margin-top:18px"><div class="totals">
 <div><small>Total base</small><b class="r-base">7.842€</b></div>
 <div class="r-opt-box" hidden><small>Opciones elegidas</small><b class="r-opt">0€</b></div>
+<div class="r-adj-box" hidden><small>Ajuste de gestión de cuenta</small><b class="r-adj">0€</b></div>
 <div class="r-disc-box" hidden><small>Descuento 2,5%</small><b class="r-disc">0€</b></div>
 <div><small>Total sin IVA</small><b class="r-total">7.842€</b></div>
 </div>
@@ -738,10 +739,10 @@ function renderPlan(){
  if(liO)extra.push(["LinkedIn Outreach",2800,"#F2A65A","#173C30"]);
  if(b272)extra.push(["Blogposts redactora ×"+b272,272*b272,"#E9D9A6","#173C30"]);
  if(b172)extra.push(["Blogposts con IA ×"+b172,172*b172,"#F3E8C2","#173C30"]);
- if(up)extra.push(["Account management ampliado",up,"#C9E8DB","#173C30"]);
+ if(up)extra.push(["Ajuste de gestión de cuenta",up,"#C9E8DB","#173C30"]);
  const ex=extra.reduce((a,x)=>a+x[1],0),tot=bt+ex;
  const disc=(n===12&&tot>20000)?Math.round(tot*0.025):0;
- A('r-base',e=>e.textContent=fmt(bt));A('r-opt',e=>e.textContent=fmt(ex));A('r-opt-box',e=>e.hidden=!ex);
+ A('r-base',e=>e.textContent=fmt(bt));A('r-opt',e=>e.textContent=fmt(ex-up));A('r-opt-box',e=>e.hidden=!(ex-up));A('r-adj',e=>e.textContent=fmt(up));A('r-adj-box',e=>e.hidden=!up);
  A('r-disc',e=>e.textContent='−'+fmt(disc));A('r-disc-box',e=>e.hidden=!disc);
  A('r-total',e=>e.textContent=fmt(tot-disc));
  const parts=base.concat(extra);
@@ -755,7 +756,7 @@ function renderPlan(){
  if(n===12&&!disc)note='Con 12 meses, si el total supera los 20.000€ aplicamos un 2,5% de descuento en la factura del mes 12. Os faltan '+fmt(20000-tot+1)+' para llegar.';
  else if(n===7)note='Con la opción a 12 meses y un total superior a 20.000€ hay un 2,5% de descuento en la factura del mes 12.';
  else note='Descuento del 2,5% aplicado sobre el total de '+fmt(tot)+'.';
- if(up)note+=' El account management incluye el ajuste de 68€ al mes por los servicios elegidos.';
+ if(up)note+=' Ajuste de gestión de cuenta: +'+fmt(up)+' (68€ al mes durante '+n+' meses), porque con más servicios hay más coordinación, informes y reuniones. Va incluido en el total.';
  A('r-note',e=>e.textContent=note);
  document.querySelectorAll('.dur-seg button').forEach(x=>x.setAttribute('aria-pressed',String(Number(x.dataset.d)===dur)));
  document.querySelectorAll('.web-seg [data-w=p]').forEach(x=>x.setAttribute('aria-pressed',String(web)));
