@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Propuesta de campaña Google Ads y landing page para Mediclinics. Oferta válida del 2 al 31 de enero de 2027.">
+  <title>P26-055 · Mediclinics · Google Ads + landing page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #26215c;
+      --muted: #5d5884;
+      --green: #56cea4;
+      --green-soft: #e8f8f1;
+      --yellow: #fff6d8;
+      --purple: #5722a8;
+      --rule: #e4dfec;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--white);
+      font: 16px/1.6 "Space Grotesk", system-ui, sans-serif;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .band { padding: clamp(44px, 7vw, 88px) 0; }
+    .cream { background: var(--yellow); }
+    .mint { background: var(--green-soft); }
+    .kicker { margin: 0 0 14px; color: var(--purple); font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
+    h1 { max-width: 720px; margin-bottom: 20px; font-size: clamp(38px, 6vw, 66px); }
+    h2 { margin-bottom: 22px; font-size: clamp(28px, 4vw, 42px); }
+    h3 { margin-bottom: 10px; font-size: 20px; }
+    p { max-width: 72ch; }
+    .lead { max-width: 58ch; margin-bottom: 26px; font-size: clamp(19px, 2.4vw, 23px); }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 22px; color: var(--muted); font-size: 15px; }
+    .pill { display: inline-block; padding: 6px 12px; border: 1px solid #e3d59a; border-radius: 7px; background: var(--white); font-size: 14px; font-weight: 600; }
+    .hero-grid, .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 5vw, 56px); align-items: center; }
+    .hero-card { padding: clamp(22px, 4vw, 36px); border: 1px solid var(--rule); border-radius: 18px; background: var(--white); box-shadow: 0 12px 40px #26215c0a; }
+    .hero-card strong { display: block; margin-bottom: 8px; font-size: 17px; }
+    .hero-card p { margin-bottom: 14px; color: var(--muted); font-size: 15px; }
+    .hero-card p:last-child { margin-bottom: 0; }
+    nav { position: sticky; top: 0; z-index: 3; border-bottom: 1px solid var(--rule); background: #ffffffed; backdrop-filter: blur(12px); }
+    nav .wrap { display: flex; gap: 4px; overflow-x: auto; padding-block: 8px; }
+    nav a { flex: 0 0 auto; padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; }
+    nav a:hover, nav a:focus-visible { background: var(--green-soft); }
+    :focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+    .quote { margin: 22px 0 0; padding: 18px 20px; border-left: 5px solid var(--green); border-radius: 0 12px 12px 0; background: var(--white); font-size: 19px; font-weight: 600; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; }
+    .card { padding: 20px; border: 1px solid var(--rule); border-radius: 14px; background: var(--white); }
+    .card p { margin-bottom: 0; color: var(--muted); font-size: 15px; }
+    .timeline { display: grid; gap: 12px; counter-reset: phase; }
+    .phase { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 16px; padding: 20px; border: 1px solid var(--rule); border-radius: 14px; background: var(--white); }
+    .phase-no { color: var(--purple); font-size: 26px; font-weight: 700; }
+    .phase h3 { margin: 0 0 6px; }
+    .phase p { margin: 0; color: var(--muted); font-size: 15px; }
+    .rhythm { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .rhythm span { padding: 9px 12px; border-radius: 8px; background: var(--green-soft); font-size: 14px; font-weight: 600; }
+    .price-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 14px; background: var(--white); }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { padding: 15px 18px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-size: 14px; font-weight: 600; }
+    td:last-child, th:last-child { text-align: right; white-space: nowrap; }
+    tfoot td { border-bottom: 0; background: var(--green); font-size: 20px; font-weight: 700; }
+    .payment { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+    .payment div { padding: 18px; border-radius: 12px; background: var(--white); }
+    .payment b { display: block; margin-bottom: 4px; font-size: 15px; }
+    .payment strong { font-size: 25px; }
+    .note { margin: 14px 0 0; color: var(--muted); font-size: 14px; }
+    .total { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: end; margin-top: 22px; padding: 24px; border-radius: 16px; background: var(--ink); color: var(--white); }
+    .total p { margin: 0; color: #e2def6; }
+    .total strong { font-size: clamp(34px, 5vw, 52px); line-height: 1; }
+    .final { background: var(--green); }
+    .final-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; }
+    .final h2 { max-width: 650px; margin-bottom: 10px; }
+    .final p { max-width: 60ch; margin-bottom: 0; }
+    .site { font-size: 14px; }
+    @media (max-width: 760px) {
+      .hero-grid, .two-col { grid-template-columns: 1fr; }
+      .hero-card { max-width: 600px; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .phase { grid-template-columns: 40px minmax(0, 1fr); gap: 10px; padding: 16px; }
+      th, td { padding: 12px 10px; }
+      .payment { grid-template-columns: 1fr; }
+    }
+    @media print {
+      nav { display: none; }
+      .band { padding: 28px 0; break-inside: avoid; }
+      body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <header class="band cream">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">Propuesta · P26-055</p>
+        <h1>Google Ads diseñado para convertir</h1>
+        <p class="lead">Una campaña bien estructurada, una landing page enfocada en los buyer personas de Mediclinics y seis meses de gestión para aprender, optimizar y mejorar con datos.</p>
+        <div class="meta">
+          <span><b>Cliente:</b> Mediclinics</span>
+          <span><b>Contacto:</b> Enrique González</span>
+          <span><b>Fecha:</b> diciembre de 2026</span>
+        </div>
+        <span class="pill">Oferta válida del 2 al 31 de enero de 2027</span>
+      </div>
+      <aside class="hero-card" aria-label="Resumen de la propuesta">
+        <strong>7 meses de acompañamiento</strong>
+        <p>Un primer mes para configurar y lanzar la campaña y desarrollar la landing; seis meses adicionales de gestión y optimización.</p>
+        <strong>Inversión de servicio</strong>
+        <p><b>7.990 €</b> + IVA · inversión publicitaria no incluida</p>
+        <strong>Seguimiento cercano</strong>
+        <p>Informe mensual y una reunión por Zoom al mes para revisar resultados junto con la experiencia de Mediclinics y el feedback comercial.</p>
+      </aside>
+    </div>
+  </header>
+
+  <nav aria-label="Navegación de la propuesta">
+    <div class="wrap">
+      <a href="#contexto">Punto de partida</a>
+      <a href="#propuesta">Qué haremos</a>
+      <a href="#plan">Plan de trabajo</a>
+      <a href="#inversion">Inversión</a>
+      <a href="#vigencia">Vigencia</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="band" id="contexto">
+      <div class="wrap">
+        <p class="kicker">01 · Punto de partida</p>
+        <h2>Retomar la captación con una base preparada para medir y mejorar</h2>
+        <div class="two-col">
+          <div>
+            <p>Las campañas anteriores no llegaron a ofrecer los resultados esperados. Tras detenerlas en julio, Mediclinics revisó alternativas y realizó con nosotros una primera auditoría de su entorno digital —web, SEO/AEO/GEO—, seguida de una auditoría PPC que identificó oportunidades de mejora.</p>
+            <p>Las propuestas anteriores no llegaron a elevarse a dirección en aquel momento. Esta oferta concreta permite valorar una nueva puesta en marcha con tiempo y un alcance definido, en lugar de tomar una decisión precipitada.</p>
+          </div>
+          <div>
+            <div class="quote">La oportunidad no es solo volver a activar anuncios: es conectar mejor la campaña, la página de destino y el aprendizaje comercial.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band mint" id="propuesta">
+      <div class="wrap">
+        <p class="kicker">02 · Alcance del servicio</p>
+        <h2>De la configuración inicial a la optimización continua</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Campaña Google Ads</h3>
+            <p>Configuración y puesta en marcha de una campaña, con estructura y mensajes alineados con los buyer personas que Mediclinics busca alcanzar.</p>
+          </article>
+          <article class="card">
+            <h3>Landing page de conversión</h3>
+            <p>Diseño y desarrollo de una página de aterrizaje orientada a facilitar la conversión de esos perfiles objetivo.</p>
+          </article>
+          <article class="card">
+            <h3>Gestión y optimización</h3>
+            <p>Seis meses de seguimiento y mejora de la campaña, con informe mensual y una sesión por Zoom al mes.</p>
+          </article>
+          <article class="card">
+            <h3>Account Management</h3>
+            <p>Coordinación durante los siete meses: interlocución, equipo y proveedores, briefings, aprobaciones, reuniones e informe mensual.</p>
+          </article>
+        </div>
+        <div class="rhythm" aria-label="Ritmo de seguimiento">
+          <span>Informe mensual</span>
+          <span>Zoom mensual</span>
+          <span>Contraste con feedback comercial</span>
+        </div>
+        <p class="note">La inversión en medios de Google Ads no está incluida en los honorarios indicados.</p>
+      </div>
+    </section>
+
+    <section class="band" id="plan">
+      <div class="wrap">
+        <p class="kicker">03 · Plan de trabajo</p>
+        <h2>Siete meses, con objetivos claros en cada etapa</h2>
+        <div class="timeline">
+          <article class="phase">
+            <div class="phase-no">01</div>
+            <div><h3>Mes 1 · Preparar y lanzar</h3><p>Coordinación y briefings; diseño y desarrollo de la landing page; configuración y puesta en marcha de la campaña en Google Ads.</p></div>
+          </article>
+          <article class="phase">
+            <div class="phase-no">02</div>
+            <div><h3>Meses 2–7 · Gestionar y optimizar</h3><p>Gestión continuada de la campaña durante seis meses. Cada mes incluye Account Management, informe y una reunión por Zoom.</p></div>
+          </article>
+          <article class="phase">
+            <div class="phase-no">03</div>
+            <div><h3>Cada mes · Aprender en conjunto</h3><p>Revisamos el informe contigo, contrastamos los datos con la experiencia real de Mediclinics y recogemos el feedback de los comerciales para orientar las mejoras.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band cream" id="inversion">
+      <div class="wrap">
+        <p class="kicker">04 · Valoración económica</p>
+        <h2>Oferta enero 2027</h2>
+        <div class="price-wrap">
+          <table>
+            <thead>
+              <tr><th>Concepto</th><th>Detalle</th><th>Importe</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Account Management</td><td>140 €/mes × 7 meses</td><td>980 €</td></tr>
+              <tr><td>Setup y puesta en marcha de Google Ads + diseño y desarrollo de landing page</td><td>Mes 1</td><td>3.860 €</td></tr>
+              <tr><td>Gestión y optimización de campaña</td><td>525 €/mes × 6 meses · meses 2–7</td><td>3.150 €</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><td colspan="2">Total servicio · 7 meses</td><td>7.990 €</td></tr>
+            </tfoot>
+          </table>
+        </div>
+        <div class="payment" aria-label="Calendario de pago">
+          <div><b>Mes 1</b><strong>2.470 €</strong></div>
+          <div><b>Meses 2–7 · cada mes</b><strong>920 €</strong></div>
+        </div>
+        <p class="note">Calendario de pago según la oferta facilitada: 2.470 € en el mes 1 y 920 € al mes durante los meses 2–7. Importes antes de IVA; se aplicará el 21 % correspondiente. La inversión publicitaria de Google Ads no está incluida.</p>
+        <div class="total">
+          <div><p>Honorarios totales · sin IVA</p><strong>7.990 €</strong></div>
+          <p>IVA (21 %): 1.677,90 €<br><b>Total con IVA: 9.667,90 €</b></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="vigencia">
+      <div class="wrap two-col">
+        <div>
+          <p class="kicker">05 · Vigencia de la oferta</p>
+          <h2>Una ventana de 30 días para decidir con calma</h2>
+          <p>Esta oferta promocional estará disponible desde el <b>2 de enero hasta el 31 de enero de 2027</b>, ambos inclusive. El objetivo es dejar una propuesta concreta sobre la mesa para valorar el inicio del proyecto en enero.</p>
+        </div>
+        <div class="hero-card">
+          <strong>Mediclinics</strong>
+          <p>Enrique González</p>
+          <p class="site"><a href="https://www.mediclinics.com/">www.mediclinics.com</a></p>
+          <p>Campaña Google Ads + landing page<br>Gestión durante seis meses · Account Management durante siete meses</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="band final">
+    <div class="wrap final-row">
+      <div>
+        <p class="kicker">Propuesta P26-055 · Mediclinics</p>
+        <h2>Una nueva campaña, con una base mejor preparada.</h2>
+        <p>Configuración, landing page y seis meses de mejora continua, acompañados de una conversación mensual basada en datos y feedback del equipo.</p>
+      </div>
+      <span class="pill">Válida hasta el 31.01.2027</span>
+    </div>
+  </footer>
+</body>
+</html>
