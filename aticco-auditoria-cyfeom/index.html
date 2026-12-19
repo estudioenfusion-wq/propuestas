@@ -210,7 +210,7 @@ p.fiscal{font-size:14px;color:var(--muted);margin:28px 0 0}
 .spt em{position:absolute;right:8px;top:1px;font-style:normal;font-size:14px;font-weight:600}
 @media(max-width:860px){.meter .mgrid{grid-template-columns:minmax(0,1fr)}.vrow,.sp{grid-template-columns:minmax(0,1fr)}.hist .hb b{display:none}.hlab span:not(:nth-child(6n+1)){visibility:hidden}}
 .fnum{font-size:15px}
-</style>
+.ctarow{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.btn-p,.btn-s{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:10px;font-weight:700;text-decoration:none;font-size:16px}.btn-p{background:var(--lila);color:#fff;border:2px solid var(--lila)}.btn-s{background:#fff;color:var(--ink);border:2px solid var(--ink)}.btn-p:hover{background:#43188a}.btn-s:hover{background:var(--verdesoft)}.btn-p:focus-visible,.btn-s:focus-visible{outline:3px solid var(--verdeink);outline-offset:2px}.step b{display:block;font-size:17px;margin-bottom:2px}</style>
 
 <style>
 .mod{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:0;margin:10px 0}
@@ -252,14 +252,15 @@ p.fiscal{font-size:14px;color:var(--muted);margin:28px 0 0}
 <div class="meta"><span>Auditoría del entorno digital de ATICCO</span><span>19/12/2026</span><span>aticco.com</span></div>
 <p class="conf">Documento confidencial elaborado por Enfusión</p>
 <h1>Las mejores notas de Barcelona, en la página cuatro del mapa</h1>
-<p class="lead">Hemos revisado la web, el rastreo técnico, el posicionamiento en Google, la velocidad, los enlaces, las fichas de Google Maps, las redes sociales y las respuestas de ocho asistentes de IA. Este documento recoge lo que hemos medido, con sus fuentes y fechas.</p>
-<p class="no-print" style="margin-top:20px"><button class="btn" type="button" onclick="window.print()">Imprimir o guardar en PDF</button></p>
+<p class="lead">Hemos analizado el entorno digital de ATICCO: la web, Google, Google Maps, las redes y las respuestas de ocho asistentes de IA. Esto es lo que hemos medido y lo que hoy frena que vuestras mejores notas lleguen a más empresas.</p>
+<div class="ctarow no-print"><a class="btn-p" href="mailto:nicolas@enfusion.es?subject=Auditor%C3%ADa%20ATICCO">Hablemos de lo que hemos encontrado</a><a class="btn-s" href="#resumen">Ver la auditoría</a></div>
+<p class="no-print" style="margin-top:16px"><button class="btn" type="button" onclick="window.print()">Imprimir o guardar en PDF</button></p>
 </div>
 </div>
 </section>
 
 <nav class="scroll" aria-label="Secciones">
-<a href="#resumen">Resumen</a><a href="#diagnostico">Diagnóstico</a><a href="#hallazgos">Hallazgos</a><a href="#linkedin">LinkedIn</a><a href="#pendiente">Pendiente</a><a href="#cierre">Cierre</a>
+<a href="#resumen">Resumen</a><a href="#diagnostico">Diagnóstico</a><a href="#hallazgos">Hallazgos</a><a href="#linkedin">LinkedIn</a><a href="#pendiente">Lo que falta</a><a href="#enfusion">Por qué Enfusión</a><a href="#hablemos">Hablemos</a>
 </nav>
 
 <section class="band" id="resumen">
@@ -294,7 +295,7 @@ p.fiscal{font-size:14px;color:var(--muted);margin:28px 0 0}
 <tr><td><b>Presencia en asistentes de IA</b></td><td>🟡 Mejorable</td><td>Recomendada en 5 de 8 motores probados para una empresa de 15 personas; ausente en las respuestas de IA de Google, en Gemini y en Claude. Cifras de la empresa distintas en cada motor.</td></tr>
 <tr><td><b>Autoridad del dominio</b></td><td>🟡 Mejorable</td><td>Autoridad 51/100 y 2.153 webs que la enlazan, pero conserva solo el 14% de los enlaces que llegó a tener.</td></tr>
 <tr><td><b>Velocidad en móvil</b></td><td>🟡 Mejorable</td><td>Carga rápida (1,8 s), pero la respuesta al tocar (215 ms) suspende el examen de Google con usuarios reales.</td></tr>
-<tr><td><b>Salud técnica de la web</b></td><td>🟡 Mejorable</td><td>Web sana en general; 10 páginas de Lisboa hablan de Barcelona y 7 de ellas le dicen a Google que la versión buena es la de Barcelona.</td></tr>
+<tr><td><b>Salud técnica de la web</b></td><td>🟡 Mejorable</td><td>Web sana en general; 10 de las 16 páginas de Lisboa rastreadas hablan de otra ciudad.</td></tr>
 <tr><td><b>LinkedIn</b></td><td>🟡 Mejorable</td><td>25.177 seguidores y publicación constante, con poca conversación; el CEO tiene más seguidores que la empresa y publica poco.</td></tr>
 <tr><td><b>Instagram, Facebook y YouTube</b></td><td>🟡 Mejorable</td><td>Instagram (18,4 mil) y Facebook (1.516) activos, con interacción baja; YouTube con 230 vídeos y 295 suscriptores, sin enlace desde la web.</td></tr>
 <tr><td><b>Archivos para buscadores e IA</b></td><td>🟢 Correcto</td><td>robots.txt sin bloqueos, mapa del sitio por idioma y un llms.txt completo.</td></tr>
@@ -319,8 +320,8 @@ p.fiscal{font-size:14px;color:var(--muted);margin:28px 0 0}
 <li><b>7 · Quien busca la marca en Maps encuentra de todo.</b>La búsqueda «aticco» devuelve también anuncios de la competencia (Betahaus paga por aparecer ahí), una decena de fichas de apartamentos de Aticco Living, Aticco Lab y al menos cuatro puntos sin reseñas que son solo direcciones de edificio. El cliente que busca una oficina tiene que filtrar.</li>
 <li><b>8 · Cinco de ocho asistentes de IA la recomiendan; las respuestas de IA de Google, Gemini y Claude, no.</b>A la pregunta «¿qué coworking u oficina flexible me recomiendas en Barcelona para una empresa de 15 personas?»: Grok y el Modo IA de Google la ponen en primer lugar; ChatGPT, en segundo (tras Betahaus); Copilot, como segunda opción junto a Cloudworks; Perplexity, en cuarto lugar, agrupada con otras marcas y a partir de un comparador externo. Las respuestas de IA que aparecen en la búsqueda normal de Google (AI Overviews) y Gemini no la mencionan, y Gemini recomienda exactamente los espacios que encabezan Google Maps. Claude, con búsqueda web, recomienda Spaces, Regus, HQ, OneCoWork, Instant Offices y WeWork, y tampoco cita a ATICCO.</li>
 <li><b>9 · La IA cuenta la historia de ATICCO con fuentes ajenas y cifras distintas.</b>Al preguntar «qué es Aticco y qué opiniones tiene», la búsqueda de Google mezcla las reseñas de clientes con opiniones de empleados en Glassdoor y menciona una polémica mediática de 2026 en Cataluña; Grok mezcla las quejas del coliving con el coworking; Perplexity y el Modo IA se apoyan en directorios de terceros. Las cifras no coinciden: el llms.txt de la propia web habla de más de 62.000 m² y 8.000 miembros; ChatGPT, de 87.000 m², 9.000 miembros y 16 edificios; Grok, de 86.000 m² y 9.000 miembros; Claude, de más de 78.000 m². El Modo IA ni siquiera menciona Lisboa. Claude, al preguntarle por la marca, reconoce que casi todo lo que encuentra viene de la propia compañía y de directorios (de ahí los precios que da), y que apenas halla opiniones: cita una valoración de 2 sobre 5 basada en una sola calificación y no ve las reseñas de Google.</li>
-<li><b>10 · La web no se presenta formalmente ante Google como empresa ni como red de centros.</b>La portada y la página de coworking de Barcelona incluyen información estructurada genérica (página, web, migas de pan y, en Barcelona, preguntas frecuentes), pero no el marcado que identifica a la organización ni a cada centro con su dirección y valoraciones. Es el tipo de dato que buscadores y asistentes usan para conectar web, fichas y reseñas.</li>
-<li><b>11 · Lisboa le dice a Google que su versión buena es la de Barcelona.</b>Las siete versiones idiomáticas de la página de salas de reuniones de Lisboa señalan como página principal su equivalente de Barcelona y describen salas «en Barcelona»; las oficinas privadas de Lisboa (castellano, inglés y portugués) también describen oficinas «en Barcelona». En total, 10 de las 16 páginas de Lisboa rastreadas hablan de otra ciudad; las de coworking y eventos sí hablan de Lisboa. Además, las páginas 2, 3 y 15 del blog se remiten a la portada del blog. El rastreo encontró 456 direcciones internas, 271 páginas y 211 indexables, sin errores ni enlaces rotos.</li>
+<li><b>10 · La web no se presenta formalmente ante Google como empresa ni como red de centros.</b>Google y los asistentes de IA no reciben de la web una presentación formal de ATICCO como empresa ni de cada centro como un lugar concreto. Es una de las señales con las que deciden si conectan con seguridad la web, las fichas y las reseñas de una misma empresa.</li>
+<li><b>11 · Las páginas de Lisboa hablan de Barcelona.</b>10 de las 16 páginas de Lisboa rastreadas describen otra ciudad, y en varias de ellas Google recibe además la señal de que la versión de referencia es la de Barcelona. Las de coworking y eventos sí hablan de Lisboa. El rastreo encontró 456 direcciones internas, 271 páginas y 211 indexables, sin errores ni enlaces rotos.</li>
 <li><b>12 · La web carga rápido, pero responde lenta al tocarla.</b>Con usuarios reales en móvil, el contenido principal aparece en 1,8 s (bien), pero la respuesta al pulsar un botón tarda 215 ms y Google la da por no superada (el límite es 200 ms). En laboratorio, la portada saca 80/100 y la página de coworking de Barcelona 92/100; accesibilidad 97, buenas prácticas 96 y buscadores 92.</li>
 <li><b>13 · La autoridad se mantiene, pero se ha desgastado.</b>Autoridad de dominio 51/100 y 2.153 webs que la enlazan hoy, de 3.758 que llegaron a hacerlo. De 42.712 enlaces históricos siguen activos 6.109 (el 14%). Los enlaces son como referencias profesionales: siguen sumando, pero cada vez hay menos.</li>
 <li><b>14 · En Google, la competencia que más tráfico capta no son solo otros coworkings.</b>Comparten búsquedas con ATICCO directorios como coworkingspain.es (11.291 visitas estimadas en España) y marcas como The Social Hub (9.630), WeWork (4.418), Spaces (4.138), Impact Hub (3.315), Regus (2.793), Workin (2.609) y Lexington (2.145). En la respuesta de Google para empresas de 15 personas, los diez primeros resultados son de comparadores, consultoras inmobiliarias y competidores.</li>
@@ -360,27 +361,69 @@ p.fiscal{font-size:14px;color:var(--muted);margin:28px 0 0}
 </section>
 <section class="band" id="pendiente">
 <div class="wrap">
-<p class="sec">5 · Pendiente de medir</p>
-<h2>Lo que todavía no hemos podido comprobar</h2>
+<p class="sec">5 · Lo que falta por medir</p>
+<h2>Lo que solo se ve desde dentro, y que completaría el análisis</h2>
 <ul class="clean">
 <li><b>Datos reales de Google y de negocio:</b>Search Console, Analytics y CRM son de ATICCO: sin su acceso no podemos confirmar clics reales, el origen exacto de la caída entre septiembre y diciembre de 2025 ni cuántas solicitudes de visita o presupuesto se han perdido. Las cifras de tráfico de este documento son estimaciones de Ahrefs.</li>
-<li><b>Sesión neutra en las pruebas de IA:</b>El Modo IA, ChatGPT y Gemini se consultaron con una cuenta con historial propio (ChatGPT llegó a mencionar a Enfusión en su respuesta); el intento de repetirlas en un navegador limpio lo bloqueó la verificación de Google. Claude se consultó de forma manual en claude.ai, porque el navegador de prueba no puede acceder a ese sitio. Las posiciones de los tres primeros motores pueden variar para un usuario sin historial.</li>
+<li><b>Sesión neutra en las pruebas de IA:</b>El Modo IA, ChatGPT y Gemini se consultaron con una cuenta con historial propio; el intento de repetirlas en un navegador limpio lo bloqueó la verificación de Google. Claude se consultó de forma manual en claude.ai. Las posiciones de los tres primeros motores pueden variar para un usuario sin historial.</li>
 <li><b>Número de fotos por ficha:</b>Google Maps no muestra el total de fotos de cada ficha en la consulta pública.</li>
 </ul>
 </div>
 </section>
-<section class="band divider" id="cierre">
+<section class="band am" id="enfusion">
+<div class="wrap">
+<p class="sec">6 · Por qué Enfusión</p>
+<h2>Sabemos qué hay que hacer, en qué orden y por qué canal</h2>
+<div class="cols" style="margin-top:8px">
+<p>Esta auditoría dice qué hay que corregir y qué se puede mejorar. El cómo, el orden y los canales son lo que sabemos hacer y lo que trabajamos con cada cliente: es la parte que convierte un diagnóstico en resultados.</p>
+<p>Llevamos 20 años haciendo marketing digital B2B y conocemos el mundo de los coworkings: lo que necesitan, a quién se enfrentan y qué canal funciona en cada fase. Sabemos qué estrategia desarrollar y qué canales activar.</p>
+</div>
+<div class="facts">
+<div><b>20 años</b><span>de experiencia en marketing digital</span></div>
+<div><b>3 coworkings</b><span>de Barcelona con los que hemos trabajado: 021 Studio, Valkiria Hubspace y Betahaus</span></div>
+<div><b>Infinito Delicias</b><span>cliente actual, en Madrid</span></div>
+<div><b>9 especialistas</b><span>en un equipo propio de SEO, publicidad, LinkedIn, email y web</span></div>
+</div>
+<h3 style="margin-top:28px">Dónde trabajamos</h3>
+<div class="ben">
+<div><b>Visibilidad en Google y en la IA</b><p>Que los espacios de ATICCO aparezcan cuando una empresa busca oficina, tanto en Google como en las respuestas de los asistentes de inteligencia artificial.</p></div>
+<div><b>Google Maps y fichas locales</b><p>Que cada centro se encuentre y se elija en su ciudad.</p></div>
+<div><b>Google Ads</b><p>Captar la demanda que ya está buscando coworking u oficina flexible, con la inversión bajo control.</p></div>
+<div><b>LinkedIn Ads</b><p>Llegar a las personas que deciden el espacio de trabajo dentro de cada empresa.</p></div>
+<div><b>LinkedIn orgánico</b><p>Que la página y el perfil del CEO se conviertan en una voz que atraiga a empresas.</p></div>
+<div><b>LinkedIn Outreach</b><p>Abrir conversaciones directas con quien decide, de forma personal y medida.</p></div>
+<div><b>Email marketing automation</b><p>Acompañar a cada contacto desde la primera visita hasta la decisión.</p></div>
+<div><b>Cold emailing</b><p>Llegar a empresas que todavía no conocen ATICCO.</p></div>
+</div>
+</div>
+</section>
+<section class="band" id="empezar">
+<div class="wrap">
+<p class="sec">7 · Cómo empezar</p>
+<h2>Tres pasos, sin compromiso</h2>
+<div class="steps">
+<div class="step"><span class="n">1</span><div><b>Una conversación</b><p>Comentamos esta auditoría con vosotros y entendemos vuestros objetivos de ocupación y de crecimiento en cada ciudad.</p></div></div>
+<div class="step"><span class="n">2</span><div><b>Los datos de dentro</b><p>Completamos lo que solo se ve con vuestros accesos: Search Console, Analytics y CRM.</p></div></div>
+<div class="step"><span class="n">3</span><div><b>Una propuesta a medida</b><p>Os presentamos la estrategia, los canales y la inversión para ATICCO.</p></div></div>
+</div>
+</div>
+</section>
+<section class="band divider" id="hablemos">
 <div class="wrap">
 <h2>El producto es bueno; lo que falla es el camino hasta él</h2>
 </div>
 </section>
-<section class="band">
+<section class="band vs">
 <div class="wrap">
 <div class="cols">
 <p>ATICCO hace algo muy difícil de conseguir: que la gente que trabaja en sus espacios hable bien de ellos. Bailén tiene un 4,9 con 183 reseñas, Urquinaona suma 463, el equipo responde a prácticamente todas las reseñas en España y, cuando el Modo IA de Google se toma el tiempo de analizar opciones, la elige la primera, igual que Grok.</p>
 <p>El problema no es el producto, sino el camino hasta él: en 15 meses la web ha perdido más de la mitad de su visibilidad, las fichas mejor valoradas aparecen a partir del puesto 40 en Barcelona y del 76 en Lisboa, y las respuestas de IA de Google, Gemini y Claude no la mencionan cuando una empresa pide recomendaciones.</p>
 </div>
 <div class="quote">Cada mes que pasa así, ese espacio lo ocupan competidores y comparadores, y recuperarlo cuesta más. Hemos visto este patrón en empresas B2B similares y sabemos en qué orden abordarlo. Si os parece, lo comentamos con calma.</div>
+<div class="ctarow">
+<a class="btn-p" href="mailto:nicolas@enfusion.es?subject=Auditor%C3%ADa%20ATICCO">Escribir a Nico</a>
+<a class="btn-s" href="tel:+34606667741">Llamar al +34 606 66 77 41</a>
+</div>
 </div>
 </section>
 
