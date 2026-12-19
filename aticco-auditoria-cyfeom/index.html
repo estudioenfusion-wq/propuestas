@@ -210,7 +210,7 @@ p.fiscal{font-size:14px;color:var(--muted);margin:28px 0 0}
 .spt em{position:absolute;right:8px;top:1px;font-style:normal;font-size:14px;font-weight:600}
 @media(max-width:860px){.meter .mgrid{grid-template-columns:minmax(0,1fr)}.vrow,.sp{grid-template-columns:minmax(0,1fr)}.hist .hb b{display:none}.hlab span:not(:nth-child(6n+1)){visibility:hidden}}
 .fnum{font-size:15px}
-.ctarow{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.btn-p,.btn-s{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:10px;font-weight:700;text-decoration:none;font-size:16px}.btn-p{background:var(--lila);color:#fff;border:2px solid var(--lila)}.btn-s{background:#fff;color:var(--ink);border:2px solid var(--ink)}.btn-p:hover{background:#43188a}.btn-s:hover{background:var(--verdesoft)}.btn-p:focus-visible,.btn-s:focus-visible{outline:3px solid var(--verdeink);outline-offset:2px}.step b{display:block;font-size:17px;margin-bottom:2px}</style>
+.ctarow{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.btn-p,.btn-s{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:10px;font-weight:700;text-decoration:none;font-size:16px}.btn-p{background:var(--lila);color:#fff;border:2px solid var(--lila)}.btn-s{background:#fff;color:var(--ink);border:2px solid var(--ink)}.btn-p:hover{background:#43188a}.btn-s:hover{background:var(--verdesoft)}.btn-p:focus-visible,.btn-s:focus-visible{outline:3px solid var(--verdeink);outline-offset:2px}.step b{display:block;font-size:17px;margin-bottom:2px}.toastmail{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:20;max-width:min(92vw,560px);background:var(--ink);color:#fff;border-radius:12px;padding:14px 16px;font-size:15px;box-shadow:0 6px 24px rgba(20,17,43,.35);display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.toastmail b{font-weight:700}.toastmail button{font:inherit;font-size:14px;font-weight:700;min-height:36px;padding:6px 12px;border-radius:8px;border:0;background:var(--verde);color:#26215C;cursor:pointer}.toastmail .x{background:transparent;color:#fff;font-size:18px;padding:0 6px;min-height:36px}</style>
 
 <style>
 .mod{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:0;margin:10px 0}
@@ -242,6 +242,28 @@ p.fiscal{font-size:14px;color:var(--muted);margin:28px 0 0}
 @media print{.mod:not([open]) .in{display:block}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function glide(y,ms){var y0=window.pageYOffset,d=y-y0,t0=null;function step(t){if(t0===null)t0=t;var p=Math.min((t-t0)/ms,1);window.scrollTo(0,y0+d*ease(p));if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
+document.querySelectorAll('a[data-smooth]').forEach(function(a){a.addEventListener('click',function(e){
+var el=document.querySelector(a.getAttribute('href'));if(!el)return;e.preventDefault();
+var nav=document.querySelector('nav.scroll');var off=nav&&getComputedStyle(nav).position==='sticky'?nav.offsetHeight:0;
+var y=el.getBoundingClientRect().top+window.pageYOffset-off;
+if(reduce){window.scrollTo(0,y)}else{glide(y,1800)}})});
+var MAIL='nicolas@enfusion.es',toast=null,timer=null;
+function copy(txt,btn){function ok(){btn.textContent='Copiado'}
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(ok,function(){fallback()})}else{fallback()}
+function fallback(){var t=document.createElement('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){}t.remove()}}
+function showMail(){if(toast)toast.remove();toast=document.createElement('div');toast.className='toastmail no-print';toast.setAttribute('role','status');
+toast.innerHTML='<span>Si no se ha abierto tu correo, escribe a <b>'+MAIL+'</b></span>';
+var c=document.createElement('button');c.type='button';c.textContent='Copiar dirección';c.onclick=function(){copy(MAIL,c)};
+var x=document.createElement('button');x.type='button';x.className='x';x.setAttribute('aria-label','Cerrar');x.textContent='×';x.onclick=function(){toast.remove()};
+toast.appendChild(c);toast.appendChild(x);document.body.appendChild(toast);clearTimeout(timer);timer=setTimeout(function(){if(toast)toast.remove()},20000)}
+document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){a.addEventListener('click',function(){setTimeout(showMail,1200)})});
+});
+</script>
 </head>
 <body>
 
@@ -253,7 +275,7 @@ p.fiscal{font-size:14px;color:var(--muted);margin:28px 0 0}
 <p class="conf">Documento confidencial elaborado por Enfusión</p>
 <h1>Las mejores notas de Barcelona, en la página cuatro del mapa</h1>
 <p class="lead">Hemos analizado el entorno digital de ATICCO: la web, Google, Google Maps, las redes y las respuestas de ocho asistentes de IA. Esto es lo que hemos medido y lo que hoy frena que vuestras mejores notas lleguen a más empresas.</p>
-<div class="ctarow no-print"><a class="btn-p" href="mailto:nicolas@enfusion.es?subject=Auditor%C3%ADa%20ATICCO">Hablemos de lo que hemos encontrado</a><a class="btn-s" href="#resumen">Ver la auditoría</a></div>
+<div class="ctarow no-print"><a class="btn-p" href="mailto:nicolas@enfusion.es?subject=Auditor%C3%ADa%20ATICCO">Hablemos de lo que hemos encontrado</a><a class="btn-s" href="#resumen" data-smooth>Ver la auditoría</a></div>
 </div>
 </div>
 </section>
